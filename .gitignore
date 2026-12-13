@@ -1,0 +1,32 @@
+# IDEs / editors
+.idea/
+.vscode/
+*.DotSettings.user
+*.swp
+
+# Build output
+dist/
+build/
+*.zip
+
+# Local caches used by tools (vanilla content, steamcmd)
+.cache/
+steamcmd/
+
+# Steam credentials / publishing secrets - never commit these
+config.vdf
+*.vdf.local
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Extracted game art for reference (not ours to redistribute)
+art/reference/
