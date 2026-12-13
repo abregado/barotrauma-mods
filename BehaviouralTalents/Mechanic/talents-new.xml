@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+    <Talent identifier="powerarmorrecipe">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.exosuit" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="exosuit"/>
+    </Talent>
+</Talents>

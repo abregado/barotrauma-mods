@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Linux on purpose: the filesystem is case-sensitive, like dedicated servers,
+    # so wrong filename case in a mod fails here instead of on someone's server.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The game isn't available in CI, so this runs the structural checks only
+      # (XML parses, filelist entries and %ModDir% textures exist with exact case).
+      # Run `python tools/build.py validate` locally for the full check against vanilla.
+      - name: Validate
+        run: python tools/build.py validate
+
+      - name: Bundle
+        run: python tools/build.py bundle
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mods
+          path: dist/*.zip
+          if-no-files-found: error

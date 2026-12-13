@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="salvagecrew">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.mechanicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="25" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.mechanicalrepairspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MechanicalSkillGainSpeed" value="1.0"/>
+                <CharacterAbilityGiveStat stattype="MechanicalRepairSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="safetyfirst">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.fixfoamgrenade,entityname.safetyharness" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="safetyharness"/>
+        <AddedRecipe itemidentifier="fixfoamgrenade"/>
+    </Talent>
+
+    <Talent identifier="modularrepairs">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.heavywrench,entityname.handheldstatusmonitor,entityname.repairpack" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="repairpack"/>
+        <AddedRecipe itemidentifier="handheldstatusmonitor"/>
+        <AddedRecipe itemidentifier="heavywrench"/>
+    </Talent>
+
+    <Talent identifier="oiledmachinery">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.oiledmachinery">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.doesnotstack" />
+        <AbilityGroupInterval interval="60">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="fabricator" stattype="FabricationSpeed" value="2" />
+                <CharacterAbilityGiveItemStatToTags tags="deconstructor" stattype="DeconstructorSpeed" value="2" />
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="fabricator" stattype="FabricationSpeed" value="2" />
+                <CharacterAbilityGiveItemStatToTags tags="deconstructor" stattype="DeconstructorSpeed" value="2" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="retrofit">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.ironstorm">
+            <Replace tag="[chance]" value="10" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilitySetMetadataInt identifier="tiermodifieroverride" value="3"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="ironstorm">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.scrapcannon" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="scrapcannon"/>
+    </Talent>
+
+    <Talent identifier="robotics">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.robotics"/>
+        <Description tag="talentdescription.roboticsreminder">
+            <Replace tag="[amount]" value="2" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.defensebotspawner,entityname.defensebotammobox" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="defensebotspawner"/>
+        <AddedRecipe itemidentifier="defensebotammobox"/>
+    </Talent>
+
+    <Talent identifier="powerarmor">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.powerarmor">
+            <Replace tag="[bonusmovement]" value="50" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasItem tags="deepdivinglarge" />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.5" />
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="iamthatguy">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.iamthatguy">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
+            <Abilities>
+                <CharacterAbilityModifyAffliction afflictionidentifiers="blunttrauma" addedmultiplier="0.2" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="toolmaintenance">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.toolmaintenanceall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="toolmaintenance" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+</Override>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Afflictions>
+    <Affliction
+            identifier="fissionexpert"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000"
+            treatmentthreshold="1000"
+            hideiconafterdelay="true"
+            duration="1"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue statidentifier="reactorfuel" stattype="IncreaseFabricationQuality" value="1" />
+            <StatValue statidentifier="mobilebattery" stattype="IncreaseFabricationQuality" value="1" />
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,0" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="weaponartisan"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000"
+            treatmentthreshold="1000"
+            hideiconafterdelay="true"
+            duration="1"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue statidentifier="demolitionsexpert" stattype="IncreaseFabricationQuality" value="1" />
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,0" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+</Afflictions>

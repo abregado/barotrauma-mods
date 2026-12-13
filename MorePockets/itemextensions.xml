@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MorePockets: adds pockets to job uniforms.
+
+  Uses ItemExtensions (added to the game with the Home & Harbor update) instead of overriding
+  the uniforms, so the uniforms keep all of vanilla's current stats, tags, prices and sprites.
+  Each <Extension> appends the ItemContainer below to the items listed in "items".
+  The identifiers start with an underscore so they can never collide with a real item.
+-->
+<ItemExtensions>
+
+  <!-- Security officer: 2 small-item pockets -->
+  <Extension identifier="_morepockets_security" items="securityuniform1,securityuniform2,securityuniform3">
+    <ItemContainer capacity="2">
+      <Containable items="smallitem" />
+    </ItemContainer>
+  </Extension>
+
+  <!-- Assistant: 4 small-item pockets -->
+  <Extension identifier="_morepockets_assistant" items="assistantclothes">
+    <ItemContainer capacity="4">
+      <Containable items="smallitem" />
+    </ItemContainer>
+  </Extension>
+
+  <!-- Mechanic: wrench loop + 2 small-item pockets -->
+  <Extension identifier="_morepockets_mechanic" items="bluejumpsuit1,bluejumpsuit2">
+    <ItemContainer capacity="1">
+      <SlotIcon slotindex="0" texture="Content/Items/InventoryIconAtlas.png" sourcerect="450,0,64,64" origin="0.5,0.5" />
+      <Containable items="wrench" />
+      <SubContainer capacity="2">
+        <Containable items="smallitem" hide="false" />
+      </SubContainer>
+    </ItemContainer>
+  </Extension>
+
+  <!-- Engineer: screwdriver loop + 2 small-item pockets -->
+  <Extension identifier="_morepockets_engineer" items="orangejumpsuit1,orangejumpsuit2">
+    <ItemContainer capacity="1">
+      <SlotIcon slotindex="0" texture="Content/Items/InventoryIconAtlas.png" sourcerect="512,0,64,64" origin="0.5,0.5" />
+      <Containable items="screwdriver" />
+      <SubContainer capacity="2">
+        <Containable items="smallitem" hide="false" />
+      </SubContainer>
+    </ItemContainer>
+  </Extension>
+
+  <!-- Captain: revolver holster, pipe and tobacco pouch -->
+  <Extension identifier="_morepockets_captain" items="captainsuniform1,captainsuniform2,captainsuniform3">
+    <ItemContainer capacity="1">
+      <SlotIcon slotindex="0" texture="Content/Items/InventoryIconAtlas.png" sourcerect="128,64,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/Items/InventoryIconAtlas.png" sourcerect="511,957,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="Content/Items/InventoryIconAtlas2.png" sourcerect="192,320,64,64" origin="0.5,0.5" />
+      <Containable items="revolver" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="captainspipe" hide="false" />
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="6">
+        <Containable items="pipetobacco" hide="false" />
+      </SubContainer>
+    </ItemContainer>
+  </Extension>
+
+</ItemExtensions>

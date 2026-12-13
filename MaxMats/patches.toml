@@ -1,0 +1,61 @@
+# MaxMats: raises how many of each material/plant item stack together in containers
+# (cabinets, crates, backpacks...). Character-inventory stacks keep vanilla's limit
+# (maxstacksizecharacterinventory is left untouched). 63 is the engine maximum.
+#
+# Run `python tools/build.py generate MaxMats` after editing or after a game update.
+
+[package]
+name = "MaxMats"
+modversion = "1.1.0"
+steamworkshopid = "2950162761"
+
+[[patch]]
+set = { maxstacksize = 63 }
+items = [
+  "creepingorangevineseed",
+  "tobaccovineseed",
+  "saltvineseed",
+  "raptorbaneseed",
+  "creepingorange",
+  "tobaccobud",
+  "badraptorbane",
+  "saltbulb",
+  "raptorbane",
+  "badcreepingorange",
+  "carbon",
+  "iron",
+  "tin",
+  "lead",
+  "phosphorus",
+  "copper",
+  "zinc",
+  "sodium",
+  "silicon",
+  "calcium",
+  "aluminium",
+  "uranium",
+  "potassium",
+  "titanium",
+  "magnesium",
+  "lithium",
+  "chlorine",
+  "thorium",
+  "steel",
+  "titaniumaluminiumalloy",
+  "plastic",
+  "ballisticfiber",
+  "organicfiber",
+  "rubber",
+  "flashpowder",
+  "scrap",
+  "incendium",
+  "fulgurium",
+  "physicorium",
+  "dementonite",
+  "fiberplant",
+  "elastinplant",
+  "aquaticpoppy",
+  "yeastshroom",
+  "slimebacteria",
+  "paralyxis",
+]

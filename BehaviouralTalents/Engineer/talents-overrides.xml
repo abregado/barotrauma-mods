@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="egghead">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.electricalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="25" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.repairspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="ElectricalSkillGainSpeed" value="1.0"/>
+                <CharacterAbilityGiveStat stattype="RepairSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="grounded">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.skillbonus">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+            <Replace tag="[skillname]" value="skillname.electrical" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalresistanceself">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+            <Replace tag="[affliction]" value="afflictionname.burn" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalresistanceself">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+            <Replace tag="[affliction]" value="afflictionname.radiationsickness" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="10"/>
+                <CharacterAbilityGiveResistance resistanceid="burn" multiplier="0.8"/>
+                <CharacterAbilityGiveResistance resistanceid="radiationsickness" multiplier="0.8"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="remotemonitor">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.reactorpda,entityname.handheldelectricalmonitor" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="reactorpda"/>
+    </Talent>
+
+    <Talent identifier="gridmaintainer">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalstattypeself">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.repairspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="RepairSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="funwithfission">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.rodandbatteryqualityall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="fissionexpert" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="unlimitedpower">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlimitedpower">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="60">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="supercapacitor,battery" stattype="BatteryCapacity" value="1.1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="supercapacitor,battery" stattype="BatteryCapacity" value="1.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="melodicrespite">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.melodicrespite2">
+            <Replace tag="[duration]" value="10" color="gui.green"/>
+            <Replace tag="[buffamount]" value="25" color="gui.green"/>
+            <Replace tag="[buffname]" value="stattypenames.repairspeed" color="gui.orange"/>
+            <Replace tag="[buffduration]" value="60" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem identifiers="guitar"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character">
+                            <Affliction identifier="melodicrespite_charging" amount="2" />
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem identifiers="guitar"/>
+                <AbilityConditionHasAffliction afflictionidentifier="melodicrespite_charging" minimumpercentage="0.9"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies range="600">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="false" interval="1" disabledeltatime="true">
+                            <Affliction identifier="melodicrespite" amount="180"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="militaryapplications">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="7,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.coilgunammoboxdepletedfuel,entityname.smgmagazinedepletedfuel,entityname.revolverrounddepletedfuel" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="depletedfuel"/>
+        <AddedRecipe itemidentifier="smgmagazinedepletedfuel" />
+        <AddedRecipe itemidentifier="coilgunammoboxdepletedfuel"/>
+        <AddedRecipe itemidentifier="revolverrounddepletedfuel" />
+    </Talent>
+
+    <Talent identifier="armsrace">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.coilgunammoboxdepletedfuel,entityname.smgmagazinedepletedfuel,entityname.revolverrounddepletedfuel" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="depletedfuel"/>
+        <AddedRecipe itemidentifier="smgmagazinedepletedfuel" />
+        <AddedRecipe itemidentifier="coilgunammoboxdepletedfuel"/>
+        <AddedRecipe itemidentifier="revolverrounddepletedfuel" />
+    </Talent>
+
+    <Talent identifier="weaponartisan">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="0,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.weaponqualityall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="weaponartisan" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="pyromaniac">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.pyromaniac">
+            <Replace tag="[burnincrease]" value="50" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
+            <Abilities>
+                <CharacterAbilityModifyAffliction afflictionidentifiers="burn" addedmultiplier="0.5" />
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="BallastFloraDamageMultiplier" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="lightningwizard">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.electrochemist">
+            <Replace tag="[seconds]" value="30" color="gui.green"/>
+            <Replace tag="[powerreduction]" value="80" color="gui.green"/>
+            <Replace tag="[stunseconds]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="1">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="This" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                            <Affliction identifier="guarded" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="guarded" minimumpercentage="1.0"/>
+                <AbilityConditionAttackData ignorenonharmfulattacks="true" weapontype="NoWeapon,Melee"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="-0.8" />
+                <CharacterAbilityApplyStatusEffectsToAttacker>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" targetlimb="Torso" delay="0.1" disabledeltatime="true">
+                            <Affliction identifier="stun" amount="20.0"/>
+                            <ParticleEmitter particle="ElectricShock" distancemin="0" distancemax="50" particleamount="5" anglemin="0" anglemax="360" scalemin="0.1" scalemax="0.2" />
+                            <sound file="Content/Items/Weapons/WEAPONS_electricalDischarge1.ogg" range="500" />
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAttacker>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttackedResult">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="This">
+                            <ReduceAffliction identifier="guarded" strength="30.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="phdinnuclearphysics">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.pucs" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.arcemitter" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="pucs"/>
+        <AddedRecipe itemidentifier="arcemitter" />
+    </Talent>
+
+    <Talent identifier="betterthannew">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.betterthannew">
+            <Replace tag="[amount]" value="30" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.increasemaxrepairelectrical2">
+            <Replace tag="[percentage]" value="40" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnRepairComplete">
+            <Conditions>
+                <AbilityConditionItem category="Electrical" />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveItemStat stattype="DetoriationSpeed" value="0.7"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MaxRepairConditionMultiplierElectrical" value="0.4"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+</Override>
+
+

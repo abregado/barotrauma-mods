@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="BehaviouralTalents" modversion="1.0.5" corepackage="False" steamworkshopid="2951740343" gameversion="1.0.8.0">
+  <Afflictions file="%ModDir%/Medical/afflictions-overrides.xml" />
+  <Afflictions file="%ModDir%/Medical/afflictions-new.xml" />
+  <Talents file="%ModDir%/Medical/talents-overrides.xml" />
+  <Talents file="%ModDir%/Medical/talents-new.xml" />
+  <TalentTrees file="%ModDir%/Medical/trees.xml" />
+  <Talents file="%ModDir%/Engineer/talents-overrides.xml" />
+  <Talents file="%ModDir%/Engineer/talents-new.xml" />
+  <Afflictions file="%ModDir%/Engineer/afflictions-overrides.xml" />
+  <Afflictions file="%ModDir%/Engineer/afflictions-new.xml" />
+  <TalentTrees file="%ModDir%/Engineer/trees.xml" />
+  <Talents file="%ModDir%/Assistant/talents-overrides.xml" />
+  <Talents file="%ModDir%/Assistant/talents-new.xml" />
+  <Afflictions file="%ModDir%/Assistant/afflictions-overrides.xml" />
+  <Afflictions file="%ModDir%/Assistant/afflictions-new.xml" />
+  <TalentTrees file="%ModDir%/Assistant/trees.xml" />
+  <Talents file="%ModDir%/Mechanic/talents-overrides.xml" />
+  <Talents file="%ModDir%/Mechanic/talents-new.xml" />
+  <Afflictions file="%ModDir%/Mechanic/afflictions-new.xml" />
+  <TalentTrees file="%ModDir%/Mechanic/trees.xml" />
+  <Talents file="%ModDir%/Security/talents-overrides.xml" />
+  <Talents file="%ModDir%/Security/talents-new.xml" />
+  <Afflictions file="%ModDir%/Security/afflictions-new.xml" />
+  <TalentTrees file="%ModDir%/Security/trees.xml" />
+  <Talents file="%ModDir%/Captain/talents-overrides.xml" />
+  <Talents file="%ModDir%/Captain/talents-new.xml" />
+  <TalentTrees file="%ModDir%/Captain/trees.xml" />
+  <Afflictions file="%ModDir%/Captain/afflictions-overrides.xml" />
+  <Afflictions file="%ModDir%/Captain/afflictions-new.xml" />
+  <Text file="%ModDir%/texts.xml" />
+</contentpackage>

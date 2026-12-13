@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="veteran">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.extramission"/>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="ExtraMissionCount" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="downwiththeship">
+        <Description tag="talentdescription.downwiththeshipminutes">
+            <Replace tag="[flooded]" value="50" color="gui.green"/>
+            <Replace tag="[swimmingboost]" value="50" color="gui.green"/>
+            <Replace tag="[repairspeed]" value="50" color="gui.green"/>
+            <Replace tag="[duration]" value="3" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.maxtriggeruntildeath"/>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="0,1" sheetelementsize="128,128"/>
+        <AbilityGroupInterval interval="1" maxtriggercount="2" >
+            <Conditions>
+                <AbilityConditionShipFlooded floodpercentage="0.75"/>
+                <AbilityConditionHasAffliction afflictionidentifier="downwiththeship" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="downwiththeship" amount="180.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="quickdraw">
+        <Description tag="talentdescription.quickdraw">
+            <Replace tag="[seconds]" value="30" color="gui.green"/>
+            <Replace tag="[damage]" value="200" color="gui.green"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,0" sheetelementsize="128,128"/>
+        <AbilityGroupInterval interval="1">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true" disabledeltatime="true">
+                            <Affliction identifier="quickdrawing" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="quickdrawing" minimumpercentage="1.0"/>
+                <AbilityConditionAttackData tags="pistolammoitem"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="2"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem tags="pistolitem"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <!-- small delay so we don't remove the affliction before the attack is applied -->
+                        <StatusEffect type="OnAbility" target="This" delay="0.05" stackable="false" disabledeltatime="true">
+                            <ReduceAffliction identifier="quickdrawing" strength="30"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="deputy">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="0,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.deputyall">
+            <Replace tag="[skillbonus1]" value="20" color="gui.green"/>
+            <Replace tag="[skillbonus2]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="deputy" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="lonewolf">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.lonewolf"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.physicalresistance" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.stunresistance" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.meleedamagebonus" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.helmskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionAllyNearby distance="600" truthywhen="NoCharacterMatches"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="lonewolf" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="helmsman">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="7,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.increaseeffectiveness">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.helmskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="HelmSkillGainSpeed" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="60">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="pump" stattype="PumpSpeed" value="1.1" />
+                <CharacterAbilityGiveItemStatToTags tags="engine" stattype="EngineSpeed" value="1.1" />
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveItemStatToTags tags="pump" stattype="PumpSpeed" value="1.1" />
+                <CharacterAbilityGiveItemStatToTags tags="engine" stattype="EngineSpeed" value="1.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="family">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,1" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.family2" />
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="family" min="1" invert="true"/>
+            </Conditions>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="campaigning">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.campaigning">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="campaigning" stattype="ShipyardBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="figurehead">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="4,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.figurehead">
+            <Replace tag="[selfxpgain]" value="550" color="gui.green"/>
+            <Replace tag="[level]" value="5" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData itemidentifier="coalitionmedal"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveExperience level="5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="networking">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.networking">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.factiondiscount">
+            <Replace tag="[discount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="figurehead" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="figurehead" stattype="ShipyardBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="networking" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="coalition" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="clowns" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="huskcult" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="separatists" stattype="StoreBuyMultiplierAffiliated" value="0.2" targetallies="true" setvalue="true" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="sailorwithnoname">
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.cigar" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.secondhandsmoke">
+            <Replace tag="[buffname]" value="afflictionname.psychosisresistance" color="gui.orange"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,1" sheetelementsize="128,128"/>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="psychosisresistance" minimumpercentage="0.25"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies range="300" allowself="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" interval="20" disabledeltatime="true">
+                            <Affliction identifier="psychosisresistance" amount="20" />
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AddedRecipe itemidentifier="cigar"/>
+    </Talent>
+
+    <Talent identifier="steadytune">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.sharptune">
+            <Replace tag="[duration]" value="10" color="gui.green"/>
+            <Replace tag="[skillbonus]" value="50" color="gui.green"/>
+            <Replace tag="[movebonus]" value="25" color="gui.green"/>
+            <Replace tag="[buffduration]" value="3" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem identifiers="harmonica"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character">
+                            <Affliction identifier="steadytune_charging" amount="2" />
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem identifiers="harmonica"/>
+                <AbilityConditionHasAffliction afflictionidentifier="steadytune_charging" minimumpercentage="0.9"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies range="300" allowself="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" interval="1" disabledeltatime="true">
+                            <Affliction identifier="sharptune" amount="180" />
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="bigguns">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.bigguns">
+            <Replace tag="[amount]" value="30" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionCharacter targettypes="Enemy,Monster" />
+                <AbilityConditionAttackData tags="pistolammoitem"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.3" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+</Override>
+
+
+

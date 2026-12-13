@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+    <Talent identifier="acidweapons">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.chemgrenade,entityname.40mmchemgrenade" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="chemgrenade"/>
+        <AddedRecipe itemidentifier="40mmchemgrenade"/>
+    </Talent>
+
+    <Talent identifier="advsplicerrecipe">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.advancedgenesplicer" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="advancedgenesplicer"/>
+    </Talent>
+
+    <Talent identifier="safetytraining">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalresistanceself">
+            <Replace tag="[amount]" value="65" color="gui.green"/>
+            <Replace tag="[affliction]" value="afflictionname.acidburn" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveResistance resistanceid="acidburn" multiplier="0.65"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+</Talents>

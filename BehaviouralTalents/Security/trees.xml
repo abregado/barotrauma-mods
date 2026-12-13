@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <TalentTree jobidentifier="securityofficer">
+        <SubTree identifier="security_primary" nameidentifier="talenttree.primary" type="primary">
+            <TalentOptions requiredtalents="1" maxchosentalents="6">
+                <TalentOption identifier="protectandserve"/>
+                <TalentOption identifier="buff"/>
+                <TalentOption identifier="firstaidtraining"/>
+                <TalentOption identifier="physicalconditioning"/>
+                <TalentOption identifier="swole"/>
+                <TalentOption identifier="warstories"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="6">
+                <TalentOption identifier="bootcamp"/>
+                <TalentOption identifier="bythebook"/>
+                <TalentOption identifier="scavenger"/>
+                <TalentOption identifier="daringdolphin"/>
+                <TalentOption identifier="beatcop"/>
+                <TalentOption identifier="stonewall"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="6">
+                <TalentOption identifier="slayer"/>
+                <TalentOption identifier="tandemfire"/>
+                <TalentOption identifier="commando"/>
+                <TalentOption identifier="gunrunner"/>
+                <TalentOption identifier="extrapowder"/>
+                <TalentOption identifier="weaponsmith"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="hunter" type="specialization" requires="security_primary" blocks="meatball">
+            <TalentOptions>
+                <TalentOption identifier="inordinateexsanguination"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="specops"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="warlord"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="meatball" type="specialization" requires="security_primary" blocks="hunter">
+            <TalentOptions>
+                <TalentOption identifier="crustyseaman"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="easyturtle"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="implacable"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="security_recipes" nameidentifier="talenttree.recipes" type="primary">
+            <TalentOptions requiredtalents="2" maxchosentalents="6">
+                <TalentOption identifier="rifleman"/>
+                <TalentOption identifier="dontpushit"/>
+                <TalentOption identifier="munitionsexpertise"/>
+                <TalentOption identifier="boardingparty"/>
+                <TalentOption identifier="pacificationkit"/>
+                <TalentOption identifier="gogglesmith"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="1" maxchosentalents="2">
+                <TalentOption identifier="heavysmith"/>
+                <TalentOption identifier="bigbore"/>
+            </TalentOptions>
+        </SubTree>
+    </TalentTree>
+</Override>

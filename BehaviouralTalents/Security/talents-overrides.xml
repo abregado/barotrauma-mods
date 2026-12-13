@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="protectandserve">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="6,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.weaponskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.moredamage">
+            <Replace tag="[amount]" value="15" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="WeaponsSkillGainSpeed" value="1.0"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.15"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="dontpushit">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.smg,entityname.smgmagazine,entityname.shotgun,entityname.shotgunshell" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="shotgun"/>
+        <AddedRecipe itemidentifier="shotgunshell"/>
+        <AddedRecipe itemidentifier="smg"/>
+        <AddedRecipe itemidentifier="smgmagazine"/>
+    </Talent>
+
+    <Talent identifier="pacificationkit">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.shotgunshell,entityname.autoshotgun,entityname.stungundartfulgurium,entityname.riotshield" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="autoshotgun"/>
+        <AddedRecipe itemidentifier="stungundartfulgurium"/>
+        <AddedRecipe itemidentifier="riotshield"/>
+        <AddedRecipe itemidentifier="shotgunshell"/>
+    </Talent>
+
+    <Talent identifier="weaponsmith">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="2,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.weaponqualityall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="expertweaponsmith" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="munitionsexpertise">
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.bandolier,entityname.shotgunslugexplosive,entityname.smgmagazine,entityname.shotgunshell,entityname.revolver,entityname.revolverround" color="gui.orange"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,3" sheetelementsize="128,128"/>
+        <AddedRecipe itemidentifier="bandolier"/>
+        <AddedRecipe itemidentifier="revolver"/>
+        <AddedRecipe itemidentifier="smgmagazine"/>
+        <AddedRecipe itemidentifier="shotgunslugexplosive"/>
+        <AddedRecipe itemidentifier="shotgunshell"/>
+        <AddedRecipe itemidentifier="revolverround"/>
+    </Talent>
+
+    <Talent identifier="extrapowder">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.extrapowder">
+            <Replace tag="[rangeamount]" value="20" color="gui.green"/>
+            <Replace tag="[damageamount]" value="10" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.exlosivequalityall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="ExplosionRadiusMultiplier" value="0.2"/>
+                <CharacterAbilityGiveStat stattype="ExplosionDamageMultiplier" value="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="extrapowder" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="inordinateexsanguination">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.extrableedingdamage">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
+            <Abilities>
+                <CharacterAbilityModifyAffliction afflictionidentifiers="bleeding" addedmultiplier="0.5" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="rifleman">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.assaultrifle,entityname.assaultriflemagazine,entityname.rifle,entityname.riflebullet" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="assaultrifle"/>
+        <AddedRecipe itemidentifier="assaultriflemagazine"/>
+        <AddedRecipe itemidentifier="rifle"/>
+        <AddedRecipe itemidentifier="riflebullet"/>
+    </Talent>
+
+    <Talent identifier="gunrunner">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.gunrunner">
+            <Replace tag="[amount]" value="25" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.walkfasterwhileaiming">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.ammoboughtcheaper">
+            <Replace tag="[amount]" value="30" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionIsAiming weapontype="ranged"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.2"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHoldingItem tags="ammobox,railgunammo"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MovementSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="ammo" stattype="StoreBuyMultiplier" value="0.3" targetallies="true" setvalue="true" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="warlord">
+        <Description tag="talentdescription.warlord">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+            <Replace tag="[maxamount]" value="50" color="gui.green"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,4" sheetelementsize="128,128"/>
+
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="handheldranged" />
+                <AbilityConditionNearbyCharacterCount distance="500" targettypes="Enemy" count="1"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="handheldranged" />
+                <AbilityConditionNearbyCharacterCount distance="500" targettypes="Enemy" count="2"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="handheldranged" />
+                <AbilityConditionNearbyCharacterCount distance="500" targettypes="Enemy" count="3"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="handheldranged" />
+                <AbilityConditionNearbyCharacterCount distance="500" targettypes="Enemy" count="4"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="handheldranged" />
+                <AbilityConditionNearbyCharacterCount distance="500" targettypes="Enemy" count="5"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="specops">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.specops" />
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret" invert="true"/>
+                <AbilityConditionCharacter targettype="Enemy">
+                    <Conditional WasFullHealth="true"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+</Override>

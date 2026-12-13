@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <TalentTree jobidentifier="medicaldoctor">
+        <SubTree identifier="medical_primary" nameidentifier="talenttree.primary" type="primary">
+            <TalentOptions requiredtalents="1" maxchosentalents="5">
+                <TalentOption identifier="healthinsurance"/>
+                <TalentOption identifier="nobodyimportantdies"/>
+                <TalentOption identifier="exampleofhealth"/>
+                <TalentOption identifier="laresistance"/>
+                <TalentOption identifier="selfcare"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="6">
+                <TalentOption identifier="firemanscarry"/>
+                <TalentOption identifier="dontdieonme"/>
+                <TalentOption identifier="stayinalive"/>
+                <TalentOption identifier="labcontacts"/>
+                <TalentOption identifier="blooddonor"/>
+                <TalentOption identifier="safetytraining"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
+                <TalentOption identifier="medicalassistance"/>
+                <TalentOption identifier="emergencyresponse"/>
+                <TalentOption identifier="bloodybusiness"/>
+                <TalentOption identifier="supersoldiers"/>
+                <TalentOption identifier="whatastench"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="xenologist" type="specialization" requires="medical_primary" blocks="medic">
+            <TalentOptions>
+                <TalentOption identifier="geneharvester"/>
+                <TalentOption identifier="blackmarketgenes"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="genesplicer"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="genetampering"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="geneticgenious"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="medic" type="specialization" requires="medical_primary" blocks="xenologist">
+            <TalentOptions>
+                <TalentOption identifier="medicalexpertise"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="drsubmarine"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="vitaminsupplements"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="miracleworker"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="medical_recipes" type="primary" >
+            <TalentOptions requiredtalents="2" maxchosentalents="5">
+                <TalentOption identifier="plaguedoctor"/>
+                <TalentOption identifier="deliverysystem"/>
+                <TalentOption identifier="medicalcompanion"/>
+                <TalentOption identifier="nopressure"/>
+                <TalentOption identifier="acidweapons"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="2">
+                <TalentOption identifier="macrodosing"/>
+                <TalentOption identifier="advsplicerrecipe"/>
+            </TalentOptions>
+        </SubTree>
+    </TalentTree>
+</Override>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="MaxMats" modversion="1.1.0" corepackage="False" steamworkshopid="2950162761" gameversion="1.15.38.1">
+  <Item file="%ModDir%/Materials/materials.xml" />
+  <Item file="%ModDir%/Materials/medmaterials.xml" />
+  <Item file="%ModDir%/Gardening/growableplants.xml" />
+  <Item file="%ModDir%/Gardening/plantproducts.xml" />
+</contentpackage>

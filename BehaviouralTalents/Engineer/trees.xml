@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <TalentTree jobidentifier="engineer">
+        <SubTree identifier="engineer_primary" nameidentifier="talenttree.primary" type="primary">
+            <TalentOptions requiredtalents="1" maxchosentalents="5">
+                <TalentOption identifier="egghead"/>
+                <TalentOption identifier="stationengineer"/>
+                <TalentOption identifier="junctionjunkie"/>
+                <TalentOption identifier="grounded"/>
+                <TalentOption identifier="lightningwizard"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="6">
+                <TalentOption identifier="funwithfission"/>
+                <TalentOption identifier="melodicrespite"/>
+                <TalentOption identifier="unstoppablecuriosity"/>
+                <TalentOption identifier="aggressiveengineering"/>
+                <TalentOption identifier="pyromaniac"/>
+                <TalentOption identifier="weaponartisan"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="electrician" type="specialization" requires="engineer_primary" blocks="physicist">
+            <TalentOptions>
+                <TalentOption identifier="gridmaintainer"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="unlimitedpower"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="betterthannew"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="physicist" type="specialization" requires="engineer_primary" blocks="electrician">
+            <TalentOptions>
+                <TalentOption identifier="buzzing"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="cruising"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="dangerzone"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="engineer_recipe" nameidentifier="talenttree.recipes" type="primary">
+            <TalentOptions requiredtalents="2" maxchosentalents="6">
+                <TalentOption identifier="remotemonitor"/>
+                <TalentOption identifier="samplecollection"/>
+                <TalentOption identifier="submarineofthings"/>
+                <TalentOption identifier="armsrace"/>
+                <TalentOption identifier="heavyhitter"/>
+                <TalentOption identifier="flamerrecipe"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="2" maxchosentalents="2">
+                <TalentOption identifier="phdinnuclearphysics"/>
+                <TalentOption identifier="nuclearoption"/>
+            </TalentOptions>
+        </SubTree>
+    </TalentTree>
+</Override>
+
+
+

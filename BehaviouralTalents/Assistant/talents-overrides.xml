@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="skedaddle">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.skedaddle">
+            <Replace tag="[value]" value="10" color="gui.green"/>
+            <Replace tag="[attackedvalue]" value="33" color="gui.green"/>
+            <Replace tag="[seconds]" value="30" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MovementSpeed" value="0.1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAttacked">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="skedaddle" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="journeyman">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="2,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.journeyman">
+            <Replace tag="[skillamount]" value="10" color="gui.green"/>
+            <Replace tag="[skillspeedboost]" value="25" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToApprenticeship>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="journeyman" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToApprenticeship>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasTalent identifier="apprenticeship_captain"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="HelmSkillBonus" value="10"/>
+                <CharacterAbilityGiveStat stattype="HelmSkillGainSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasTalent identifier="apprenticeship_doctor"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MedicalSkillBonus" value="10"/>
+                <CharacterAbilityGiveStat stattype="MedicalSkillGainSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasTalent identifier="apprenticeship_security"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="WeaponsSkillBonus" value="10"/>
+                <CharacterAbilityGiveStat stattype="WeaponsSkillGainSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasTalent identifier="apprenticeship_engineer"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="10"/>
+                <CharacterAbilityGiveStat stattype="ElectricalSkillGainSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasTalent identifier="apprenticeship_mechanic"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MechanicalSkillBonus" value="10"/>
+                <CharacterAbilityGiveStat stattype="MechanicalSkillGainSpeed" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="loyalassistant">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.loyalassistantall">
+            <Replace tag="[amount]" value="1" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="loyalassistant" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="graduationceremony">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockapprenticeshiptalents"/>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Conditions>
+                <AbilityConditionHasPermanentStat statidentifier="graduationceremony" min="1" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityUnlockApprenticeshipTalentTree/>
+                <CharacterAbilityGivePermanentStat statidentifier="graduationceremony" value="1"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="truepotential">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.clownexosuit" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="clownexosuit"/>
+    </Talent>
+
+    <Talent identifier="inspiringtunes">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.inspiringtunesminutes">
+            <Replace tag="[skillamount]" value="15" color="gui.green"/>
+            <Replace tag="[duration]" value="3" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnUseRangedWeapon">
+            <Conditions>
+                <AbilityConditionItem tags="hornitem,instrument"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="inspiringtunes" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="apprenticeship_captain" nameidentifier="jobname.captain" coloroverride="0.65,0.73,0.8">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="384,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.apprenticeshipjob">
+            <Replace tag="[job]" value="jobname.captain" color="0.65,0.73,0.84"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.helmskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="HelmSkillGainSpeed" value="0.5"/>
+                <CharacterAbilityGivePermanentStat stattype="Apprenticeship" statidentifier="captain" value="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="apprenticeship_doctor" nameidentifier="jobname.medicaldoctor" coloroverride="0.81,0.31,0.19">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="512,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.apprenticeshipjob">
+            <Replace tag="[job]" value="jobname.medicaldoctor" color="0.81,0.31,0.19"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.medicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MedicalSkillGainSpeed" value="0.5"/>
+                <CharacterAbilityGivePermanentStat stattype="Apprenticeship" statidentifier="medicaldoctor" value="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="apprenticeship_security" nameidentifier="jobname.securityofficer" coloroverride="0.57,0.48,0.43">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="256,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.apprenticeshipjob">
+            <Replace tag="[job]" value="jobname.securityofficer" color="0.57,0.48,0.43"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.weaponskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="WeaponsSkillGainSpeed" value="0.5"/>
+                <CharacterAbilityGivePermanentStat stattype="Apprenticeship" statidentifier="securityofficer" value="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="apprenticeship_mechanic" nameidentifier="jobname.mechanic" coloroverride="0.5,0.86,0.9">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="896,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.apprenticeshipjob">
+            <Replace tag="[job]" value="jobname.mechanic" color="0.5,0.86,0.9"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.mechanicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MechanicalSkillGainSpeed" value="0.5"/>
+                <CharacterAbilityGivePermanentStat stattype="Apprenticeship" statidentifier="mechanic" value="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="apprenticeship_engineer" nameidentifier="jobname.engineer" coloroverride="0.88,0.72,0.43">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.apprenticeshipjob">
+            <Replace tag="[job]" value="jobname.engineer" color="0.88,0.72,0.43"/>
+        </Description>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.electricalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="ElectricalSkillGainSpeed" value="0.5"/>
+                <CharacterAbilityGivePermanentStat stattype="Apprenticeship" statidentifier="engineer" value="1" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+</Override>
+
+
+

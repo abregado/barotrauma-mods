@@ -1,0 +1,138 @@
+name: Publish to Steam Workshop
+
+# Two ways to publish a mod:
+#   1. Push a tag named <Mod>-v<modversion>, e.g. `MaxMats-v1.1.0`. The version must match
+#      modversion in that mod's filelist.xml. The tag message (if annotated) becomes the
+#      Workshop change note, and a GitHub release with the zip is created.
+#   2. Run this workflow by hand from the Actions tab and pick the mod.
+#
+# Setup (secrets, environment, Steam login): see docs/PUBLISHING.md.
+
+on:
+  push:
+    tags:
+      - "MaxMats-v*"
+      - "MediSil-v*"
+      - "MorePockets-v*"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: Mod to publish
+        type: choice
+        options: [MaxMats, MediSil, MorePockets]
+      changenote:
+        description: Workshop change note (optional)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+# Never run two Steam uploads at once.
+concurrency:
+  group: steam-workshop
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Holds the Steam secrets. Add required reviewers to it so every upload needs your approval.
+    environment: steam-workshop
+    permissions:
+      contents: write # create the GitHub release on tag pushes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed to read annotated tag messages
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Work out which mod to publish
+        id: target
+        env:
+          INPUT_MOD: ${{ inputs.mod }}
+          INPUT_NOTE: ${{ inputs.changenote }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            MOD="${GITHUB_REF_NAME%%-v*}"
+          else
+            MOD="$INPUT_MOD"
+          fi
+          case "$MOD" in MaxMats|MediSil|MorePockets) ;; *) echo "::error::Unknown mod '$MOD'"; exit 1;; esac
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME##*-v}"
+            FILE_VERSION=$(python -c "import sys,xml.etree.ElementTree as E;print(E.parse(sys.argv[1]).getroot().get('modversion'))" "$MOD/filelist.xml")
+            if [[ "$VERSION" != "$FILE_VERSION" ]]; then
+              echo "::error::Tag version $VERSION does not match $MOD/filelist.xml modversion $FILE_VERSION"
+              exit 1
+            fi
+            NOTE=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME" | sed '/-----BEGIN PGP/,$d')
+          else
+            NOTE="$INPUT_NOTE"
+          fi
+          echo "mod=$MOD" >> "$GITHUB_OUTPUT"
+          # multi-line safe output
+          { echo "note<<__NOTE__"; echo "$NOTE"; echo "__NOTE__"; } >> "$GITHUB_OUTPUT"
+
+      - name: Validate and bundle
+        env:
+          MOD: ${{ steps.target.outputs.mod }}
+        run: |
+          python tools/build.py validate "$MOD"
+          python tools/build.py bundle "$MOD"
+
+      - name: Write Workshop VDF
+        env:
+          MOD: ${{ steps.target.outputs.mod }}
+          NOTE: ${{ steps.target.outputs.note }}
+        run: |
+          if [[ -n "${NOTE//[[:space:]]/}" ]]; then
+            python tools/build.py vdf "$MOD" --changenote "$NOTE" > "dist/$MOD.vdf"
+          else
+            python tools/build.py vdf "$MOD" > "dist/$MOD.vdf"
+          fi
+          cat "dist/$MOD.vdf"
+
+      - name: Install SteamCMD
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lib32gcc-s1
+          mkdir -p "$HOME/steamcmd"
+          curl -sSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C "$HOME/steamcmd"
+          "$HOME/steamcmd/steamcmd.sh" +quit || true # first run self-updates
+
+      - name: Upload to Steam Workshop
+        env:
+          MOD: ${{ steps.target.outputs.mod }}
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+        run: |
+          set -uo pipefail
+          if [[ -z "$STEAM_USERNAME" || -z "$STEAM_CONFIG_VDF" ]]; then
+            echo "::error::STEAM_USERNAME / STEAM_CONFIG_VDF secrets are not set on the steam-workshop environment"
+            exit 1
+          fi
+          # Saved SteamCMD login (avoids needing the password or a Steam Guard code here).
+          for dir in "$HOME/steamcmd/config" "$HOME/Steam/config"; do
+            mkdir -p "$dir"
+            echo "$STEAM_CONFIG_VDF" | base64 -d > "$dir/config.vdf"
+            chmod 600 "$dir/config.vdf"
+          done
+          "$HOME/steamcmd/steamcmd.sh" +login "$STEAM_USERNAME" +workshop_build_item "$PWD/dist/$MOD.vdf" +quit | tee steamcmd.log
+          # SteamCMD's exit code isn't reliable; check the log instead.
+          if grep -qE "^ERROR|Login Failure|Invalid Password|Two-factor|Steam Guard" steamcmd.log || ! grep -q "Success" steamcmd.log; then
+            echo "::error::Workshop upload failed - see the log above. If it's a login error, refresh STEAM_CONFIG_VDF (docs/PUBLISHING.md)."
+            exit 1
+          fi
+          rm -f "$HOME/steamcmd/config/config.vdf" "$HOME/Steam/config/config.vdf"
+
+      - name: Create GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOD: ${{ steps.target.outputs.mod }}
+          NOTE: ${{ steps.target.outputs.note }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/$MOD.zip" --title "$GITHUB_REF_NAME" --notes "${NOTE:-$GITHUB_REF_NAME}"

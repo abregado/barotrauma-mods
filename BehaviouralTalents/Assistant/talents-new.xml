@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+    <Talent identifier="hammertime">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.truepotentialtemporary">
+            <Replace tag="[affliction]" value="afflictionname.combatstimulant" color="gui.orange"/>
+            <Replace tag="[duration]" value="15" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionCharacterUnconcious/>
+                <AbilityConditionHasAffliction afflictionidentifier="clownpower"/>
+                <AbilityConditionAttackData itemidentifier="toyhammer"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveAffliction affliction="combatstimulant" strength="15" setvalue="true"/>
+                <CharacterAbilityReduceAffliction affliction="oxygenlow" amount="200"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="swimminginstructor">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.swimminginstructor">
+            <Replace tag="[amount]" value="15" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionAllyNearby distance="300"/>
+                <AbilityConditionInHull invert="true" />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="300" allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="instructedswimming" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="panicspeed">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.panicspeed">
+            <Replace tag="[amount]" value="35" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionAllyNearby distance="600" truthywhen="NoCharacterMatches"/>
+                <AbilityConditionInHull invert="true" />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" multiplyafflictionsbymaxvitality="true">
+                            <Affliction identifier="panicswimming" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="swimtype">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.swimtype"/>
+    </Talent>
+
+    <Talent identifier="ass-engineer-recipes">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="7,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.recipesfromjob">
+            <Replace tag="[job]" value="jobname.engineer" color="gui.green"/>
+        </Description>
+    </Talent>
+
+    <Talent identifier="ass-mechanic-recipes">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.recipesfromjob">
+            <Replace tag="[job]" value="jobname.mechanic" color="gui.green"/>
+        </Description>
+    </Talent>
+
+    <Talent identifier="ass-doctor-recipes">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.recipesfromjob">
+            <Replace tag="[job]" value="jobname.medicaldoctor" color="gui.green"/>
+        </Description>
+    </Talent>
+
+    <Talent identifier="ass-security-recipes">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.recipesfromjob">
+            <Replace tag="[job]" value="jobname.securityofficer" color="gui.green"/>
+        </Description>
+    </Talent>
+
+</Talents>

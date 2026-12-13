@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Talent identifier="healthinsurance">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="100" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.medicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.gainmedicalitemeffectiveness">
+            <Replace tag="[amount]" value="25" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityModifyStat stattype="MedicalSkillGainSpeed" value="1.0"/>
+                <CharacterAbilityGiveStat stattype="MedicalItemApplyingMultiplier" value="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="firemanscarry">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.firemanscarry"/>
+        <Description tag="talentdescription.assistantdragatfullspeed"/>
+        <AbilityGroupEffect abilityeffecttype="None" >
+            <Abilities>
+                <CharacterAbilityGiveFlag flagtype="MoveNormallyWhileDragging" />
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="false" jobs="assistant">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="emergencyresponse" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="genetampering">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.genetampering">
+            <Replace tag="[healthamount]" value="10" color="gui.green"/>
+            <Replace tag="[movementspeed]" value="5" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnApplyTreatment">
+            <Conditions>
+                <AbilityConditionCharacter targettype="Ally,NotSelf" />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveAffliction affliction="genetampering" strength="1" setvalue="true" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="emergencyresponse">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="3,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.emergencyresponse">
+            <Replace tag="[movementspeed]" value="40" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionCrewMemberUnconscious />
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="emergencyresponse_selfbuff" amount="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="blackmarketgenes">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.blackmarketgenes"/>
+        <Description tag="talentdescription.affiliatedgenetics">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.sellgeneticmaterialsmultiplier">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGivePermanentStat statidentifier="unidentifiedgeneticmaterial" stattype="StoreSellMultiplier" value="0.5" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="geneticmaterial" stattype="StoreSellMultiplier" value="0.5" targetallies="true" setvalue="true" />
+                <CharacterAbilityGivePermanentStat statidentifier="geneticmaterial" stattype="StoreBuyMultiplierAffiliated" value="0.5" targetallies="true" setvalue="true" />
+            </Abilities>
+        </AbilityGroupEffect>
+        <AddedStoreItem itemtag="blackmarketgenes" />
+    </Talent>
+
+    <Talent identifier="plaguedoctor">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.combatstimulantsyringe,entityname.europabrew,entityname.sulphuricacidsyringe" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="europabrew"/>
+        <AddedRecipe itemidentifier="sulphuricacidsyringe"/>
+        <AddedRecipe itemidentifier="combatstimulantsyringe"/>
+    </Talent>
+
+    <Talent identifier="supersoldiers">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="7,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.increaseappliedbuffduration">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MedicalItemDurationMultiplier" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="whatastench">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.poisonsandacidsdealmoredamage">
+            <Replace tag="[amount]" value="60" color="gui.green"/>
+        </Description>
+
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="PoisonMultiplier" value="0.6"/>
+            </Abilities>
+        </AbilityGroupEffect>
+        <AbilityGroupEffect abilityeffecttype="OnAddDamageAffliction">
+            <Abilities>
+                <CharacterAbilityModifyAffliction afflictionidentifiers="acidburn" addedmultiplier="0.6" />
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="macrodosing">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.endocrinebooster" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.entitydescription.endocrinebooster" />
+        <AddedRecipe itemidentifier="endocrinebooster"/>
+    </Talent>
+
+    <Talent identifier="geneticgenious">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="5,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.geneticmaterialtaintedprobabilityreductiononcombine">
+            <Replace tag="[amount]" value="99" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="GeneticMaterialTaintedProbabilityReductionOnCombine" value="0.99"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+</Override>
+

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <Affliction
+            identifier="quickdrawing"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            hideiconafterdelay="true"
+            showiconthreshold="30"
+            maxstrength="30"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="30"
+                strengthchange="0"/>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,7" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="lonewolf"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            hideiconafterdelay="true"
+            showiconthreshold="1"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1"
+                resistancefor="damage,stun"
+                minresistance="0.2"
+                maxresistance="0.2">
+            <StatValue stattype="MeleeAttackMultiplier" value="0.2" />
+            <StatValue stattype="HelmSkillGainSpeed" value="0.5" />
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,1" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="downwiththeship"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            hideiconafterdelay="true"
+            showiconthreshold="1"
+            maxstrength="1"
+            duration="180"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="RepairToolStructureRepairMultiplier" value="0.5" /> <!-- +50% -->
+            <StatValue stattype="SwimmingSpeed" value="0.5" />
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,7" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+</Override>

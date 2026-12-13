@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+    <Talent identifier="gogglesmith">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.thermalgoggles" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="thermalgoggles"/>
+    </Talent>
+
+    <Talent identifier="heavysmith">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.hmg,entityname.hmgmagazine" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="hmg"/>
+        <AddedRecipe itemidentifier="hmgmagazine"/>
+    </Talent>
+
+    <Talent identifier="bigbore">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.handcannon,entityname.handcannonround" color="gui.orange"/>
+        </Description>
+        <AddedRecipe itemidentifier="handcannon"/>
+        <AddedRecipe itemidentifier="handcannonround"/>
+    </Talent>
+</Talents>
+
+
+
+

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <TalentTree jobidentifier="captain">
+        <SubTree identifier="captain_primary" nameidentifier="talenttree.primary" type="primary">
+            <TalentOptions requiredtalents="1" maxchosentalents="8">
+                <TalentOption identifier="travelingtradesman"/>
+                <TalentOption identifier="drunkensailor"/>
+                <TalentOption identifier="sailorwithnoname"/>
+                <ShowCaseTalent identifier="vocation">
+                    <TalentOption identifier="vocation_engineer"/>
+                    <TalentOption identifier="vocation_mechanic"/>
+                    <TalentOption identifier="vocation_medical"/>
+                </ShowCaseTalent>
+                <TalentOption identifier="camaraderie"/>
+                <TalentOption identifier="downwiththeship"/>
+                <TalentOption identifier="commendations"/>
+                <TalentOption identifier="emergencymaneuvers"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="7">
+                <TalentOption identifier="yourreputation"/>
+                <TalentOption identifier="affiliation"/>
+                <TalentOption identifier="campaigning"/>
+                <ShowCaseTalent identifier="attitude">
+                    <TalentOption identifier="lonewolf"/>
+                    <TalentOption identifier="deputy"/>
+                </ShowCaseTalent>
+                <TalentOption identifier="networking"/>
+                <TalentOption identifier="steadytune"/>
+                <TalentOption identifier="veteran"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="gunslinger" type="specialization" requires="captain_primary" blocks="skipper">
+            <TalentOptions>
+                <TalentOption identifier="myhouse"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="bigguns"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="quickdraw"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="skipper" type="specialization" requires="captain_primary" blocks="gunslinger">
+            <TalentOptions>
+                <TalentOption identifier="leadingbyexample"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="helmsman"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="family"/>
+            </TalentOptions>
+        </SubTree>
+    </TalentTree>
+</Override>
+
+
+
+

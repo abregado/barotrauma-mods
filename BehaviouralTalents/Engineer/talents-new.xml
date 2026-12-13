@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Talents>
+    <Talent identifier="flamerrecipe">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="7,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.unlockrecipe">
+        <Replace tag="[itemname]" value="entityname.flamer" color="gui.orange"/>
+    </Description>
+    <AddedRecipe itemidentifier="flamer"/>
+    </Talent>
+</Talents>
+

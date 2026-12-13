@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="MediSil" modversion="1.1.0" corepackage="False" steamworkshopid="2955879358" gameversion="1.15.38.1">
+  <Item file="%ModDir%/CreatureLoot/creatureloot.xml" />
+  <Item file="%ModDir%/Medical/medical.xml" />
+  <Item file="%ModDir%/Medical/poisons.xml" />
+  <Item file="%ModDir%/Medical/buffs.xml" />
+  <Item file="%ModDir%/Jobgear/Medic/medic_talent_items.xml" />
+</contentpackage>

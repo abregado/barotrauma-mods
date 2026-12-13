@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Override>
+    <Affliction
+            identifier="guarded"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            showiconthreshold="30"
+            maxstrength="30"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="30"
+                strengthchange="0"/>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,0" sheetelementsize="128,128" color="10,193,114,255"
+              origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="melodicrespite"
+            type="talentbuff"
+            nameidentifier="talentname.melodicrespite"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="180"
+            duration="180"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="180" strengthchange="-1">
+            <StatValue stattype="RepairSpeed" value="0.25"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,7" sheetelementsize="128,128" color="10,193,114,255"
+              origin="0,0"/>
+    </Affliction>
+
+</Override>

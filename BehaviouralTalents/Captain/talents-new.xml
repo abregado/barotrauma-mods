@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Talents>
+    <Talent identifier="vocation">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.vocationbase"/>
+    </Talent>
+
+    <Talent identifier="attitude">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="1,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.attitudebase"/>
+    </Talent>
+
+    <Talent identifier="vocation_mechanic" coloroverride="0.5,0.86,0.9">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="896,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.mechanicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.skillbonus">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+            <Replace tag="[skillname]" value="skillname.mechanical" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.onlyone">
+            <Replace tag="[name]" value="talentcategory.vocation" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MechanicalSkillBonus" value="10"/>
+                <CharacterAbilityModifyStat stattype="MechanicalSkillGainSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="vocation_engineer" coloroverride="0.88,0.72,0.43">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="768,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.electricalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.skillbonus">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+            <Replace tag="[skillname]" value="skillname.electrical" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.onlyone">
+            <Replace tag="[name]" value="talentcategory.vocation" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="10"/>
+                <CharacterAbilityModifyStat stattype="ElectricalSkillGainSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="vocation_medical" coloroverride="0.81,0.31,0.19">
+        <Icon texture="Content/UI/MainIconsAtlas.png" sourcerect="512,256,128,128" origin="0.5,0.5"/>
+        <Description tag="talentdescription.additionalstattype">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+            <Replace tag="[stattype]" value="stattypenames.medicalskillgainspeed" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.skillbonus">
+            <Replace tag="[amount]" value="10" color="gui.green"/>
+            <Replace tag="[skillname]" value="skillname.medical" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.onlyone">
+            <Replace tag="[name]" value="talentcategory.vocation" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="None">
+            <Abilities>
+                <CharacterAbilityGiveStat stattype="MedicalSkillBonus" value="10"/>
+                <CharacterAbilityModifyStat stattype="MedicalSkillGainSpeed" value="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="myhouse">
+        <Description tag="talentdescription.extradamageinsub">
+            <Replace tag="[amount]" value="50" color="gui.green"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,6" sheetelementsize="128,128"/>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionInHull/>
+                <AbilityConditionCharacter targettype="Enemy"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.5"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+</Talents>

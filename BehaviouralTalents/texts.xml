@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+
+    <talentname.vocation_mechanic>Vocational training: Mechanic</talentname.vocation_mechanic>
+    <talentname.vocation_engineer>Vocational training: Engineer</talentname.vocation_engineer>
+    <talentname.vocation_medical>Vocational training: Medical</talentname.vocation_medical>
+    <talentname.vocation_medical>Vocational training: Medical</talentname.vocation_medical>
+    <talentname.vocation>Vocational training</talentname.vocation>
+    <talentname.attitude>Attitude</talentname.attitude>
+    <talentname.gogglesmith>Gogglesmith</talentname.gogglesmith>
+    <talentname.heavysmith>Nullachtfünfzehn</talentname.heavysmith>
+    <talentname.powerarmorrecipe>Exosuit</talentname.powerarmorrecipe>
+    <talentname.flamerrecipe>Flamer</talentname.flamerrecipe>
+    <talentname.hammertime>Hammertime</talentname.hammertime>
+    <talentname.acidweapons>Acid Weapons</talentname.acidweapons>
+    <talentname.advsplicerrecipe>Adv. Splicer</talentname.advsplicerrecipe>
+    <talentname.swimminginstructor>Swimming Instructor</talentname.swimminginstructor>
+    <talentname.panicspeed>Panic Speed</talentname.panicspeed>
+    <talentname.swimtype>Swimming history</talentname.swimtype>
+    <talentname.ass-engineer-recipes>Electrical Recipes</talentname.ass-engineer-recipes>
+    <talentname.ass-mechanic-recipes>Mechanical Recipes</talentname.ass-mechanic-recipes>
+    <talentname.ass-doctor-recipes>Medical Recipes</talentname.ass-doctor-recipes>
+    <talentname.ass-security-recipes>Weapon Recipes</talentname.ass-security-recipes>
+    <talentname.bigbore>Big bore</talentname.bigbore>
+    <talentname.safetytraining>Safety Training</talentname.safetytraining>
+    <talentname.myhouse>My House</talentname.myhouse>
+
+    <talenttree.recipes>Crafting</talenttree.recipes>
+    <talenttree.recipesbasic>Crafting Basic</talenttree.recipesbasic>
+    <talenttree.recipesadv>Crafting Advanced</talenttree.recipesadv>
+    <talenttree.hunter>Hunter</talenttree.hunter>
+    <talenttree.meatball>Meatball</talenttree.meatball>
+    <talenttree.security_primary>Security</talenttree.security_primary>
+    <talenttree.miner>Miner</talenttree.miner>
+
+
+    <stattypenames.mechanicalrepairspeed>Mechanical Repair Speed</stattypenames.mechanicalrepairspeed>
+    <stattypenames.electricalrepairspeed>Electrical Repair Speed</stattypenames.electricalrepairspeed>
+    <stattypenames.mechanicalskillgainspeed>Mechanical Skill Gain Speed</stattypenames.mechanicalskillgainspeed>
+    <stattypenames.medicalskillgainspeed>Medical Skill Gain Speed</stattypenames.medicalskillgainspeed>
+    <stattypenames.electricalskillgainspeed>Electrical Skill Gain Speed</stattypenames.electricalskillgainspeed>
+    <stattypenames.helmskillgainspeed>Helm Skill Gain Speed</stattypenames.helmskillgainspeed>
+    <stattypenames.weaponskillgainspeed>Weapon Skill Gain Speed</stattypenames.weaponskillgainspeed>
+
+    <talentcategory.vocation>Vocational Training</talentcategory.vocation>
+    <talentcategory.attitude>Attitude</talentcategory.attitude>
+    <talentdescription.genetampering>Crew members gain [healthamount]% more health and move [movementspeed]% faster after you apply any treatment to them.</talentdescription.genetampering>
+    <talentdescription.exlosivequalityall>All crew members craft explosives at [amount] higher quality.</talentdescription.exlosivequalityall>
+    <talentdescription.weaponqualityall>All crew members craft weapons at [amount] higher quality.</talentdescription.weaponqualityall>
+    <talentdescription.rodandbatteryqualityall>All crew members craft fuel rods and batteries at [amount] higher quality.</talentdescription.rodandbatteryqualityall>
+    <talentdescription.toolmaintenanceall>You and all crew members can craft tools at [amount] higher quality.</talentdescription.toolmaintenanceall>
+    <talentdescription.extradamageinsub>When in a sub or station, deal [amount]% extra damage to enemies.</talentdescription.extradamageinsub>
+    <talentdescription.swimtype>In the past, you had a traumatic experience with open water.</talentdescription.swimtype>
+    <talentdescription.panicspeed>When in the open ocean and there are no other crew nearby, swim [amount]% faster.</talentdescription.panicspeed>
+    <talentdescription.swimminginstructor>When in the open ocean and you are not alone, you and everyone nearby swim [amount]% faster.</talentdescription.swimminginstructor>
+    <talentdescription.inspiringtunesminutes>Nearby allies gain a bonus of [skillamount] to all Skills for [duration] minutes when you play an instrument.</talentdescription.inspiringtunesminutes>
+    <talentdescription.affiliatedgenetics>Affiliated faction shops offer [amount]% lower prices on genetic material.</talentdescription.affiliatedgenetics>
+    <talentdescription.increasemaxrepairelectrical2>You can repair electrical devices [percentage]% past their normal maximum condition.</talentdescription.increasemaxrepairelectrical2>
+    <talentdescription.gainitem>You are given a [itemname].</talentdescription.gainitem>
+    <talentdescription.loyalassistantall>You and all crew members can craft items at [amount] higher quality.</talentdescription.loyalassistantall>
+    <talentdescription.attitudebase>Choose if you like your crew or not.</talentdescription.attitudebase>
+    <talentdescription.onlyone>You may only select one [name] trait.</talentdescription.onlyone>
+    <talentdescription.vocationbase>Choose one job and learn that skill faster.</talentdescription.vocationbase>
+    <talentdescription.sharptune>After playing a ‖color:gui.orange‖Harmonica‖end‖ for [duration] seconds or longer, nearby allies move and swim [movebonus]% faster and gain skills [skillbonus]% faster for [buffduration] minutes.</talentdescription.sharptune>
+    <talentdescription.downwiththeshipminutes>If you are on your submarine and it becomes at least [flooded]% flooded, you gain an additional [swimmingboost]% swimming speed and repair hulls [repairspeed]% faster for [duration] minutes.</talentdescription.downwiththeshipminutes>
+    <talentdescription.deputyall>Crew nearby get [skillbonus1] ‖color:gui.orange‖Helm‖end‖ and [skillbonus2] ‖color:gui.orange‖Weapons‖end‖ skill and gain these skills twice as fast.</talentdescription.deputyall>
+    <talentdescription.moredamage>Inflict [amount]% more damage.</talentdescription.moredamage>
+    <talentdescription.secondhandsmoke>When you smoke heavily, nearby allies gain [buffname].</talentdescription.secondhandsmoke>
+    <talentdescription.ammoboughtcheaper>‖color:gui.orange‖Ammunition‖end‖ can be bought [amount]% cheaper.</talentdescription.ammoboughtcheaper>
+    <talentdescription.recipesfromjob>A recipe talent from the [job] tree.</talentdescription.recipesfromjob>
+
+    <afflictionname.secondhandsmoke>Second-hand Smoke</afflictionname.secondhandsmoke>
+    <afflictiondescription.secondhandsmoke>The captain was smoking a cigar nearby and now you feel very calm.</afflictiondescription.secondhandsmoke>
+    <afflictionname.sharptune>Steady Tune</afflictionname.sharptune>
+    <afflictiondescription.sharptune>The tune from the Captains harmonica is helping you stay focused.</afflictiondescription.sharptune>
+    <afflictionname.toolmaintenance>Tool training</afflictionname.toolmaintenance>
+    <afflictiondescription.toolmaintenance>Due to a well trained Mechanic, you craft tools at a higher quality.</afflictiondescription.toolmaintenance>
+    <afflictionname.expertweaponsmith>Expert Weaponsmith</afflictionname.expertweaponsmith>
+    <afflictiondescription.expertweaponsmith>Due to a well trained Security Officer, you craft weapons at a higher quality.</afflictiondescription.expertweaponsmith>
+    <afflictionname.fissionexpert>Nuclear touch</afflictionname.fissionexpert>
+    <afflictiondescription.fissionexpert>Due to a well trained Engineer, you craft batteries and reactor rods at a higher quality.</afflictiondescription.fissionexpert>
+    <afflictionname.weaponartisan>Artisinal skill</afflictionname.weaponartisan>
+    <afflictiondescription.weaponartisan>Due to a well trained Engineer, you craft weapons at a higher quality.</afflictiondescription.weaponartisan>
+    <afflictionname.extrapowder>More powder</afflictionname.extrapowder>
+    <afflictiondescription.extrapowder>Due to a well trained Security Officer, you craft explosives at a higher quality.</afflictiondescription.extrapowder>
+
+</infotexts>

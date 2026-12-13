@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Override>
+    <TalentTree jobidentifier="mechanic">
+        <SubTree identifier="mechanic_primary" nameidentifier="talenttree.primary" type="primary">
+            <TalentOptions requiredtalents="1" maxchosentalents="6">
+                <TalentOption identifier="salvagecrew"/>
+                <TalentOption identifier="machinemaniac"/>
+                <TalentOption identifier="hullfixer"/>
+                <TalentOption identifier="oiledmachinery"/>
+                <TalentOption identifier="scrapsavant"/>
+                <TalentOption identifier="massproduction"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
+                <TalentOption identifier="ballastdenizen"/>
+                <TalentOption identifier="powerarmor"/>
+                <TalentOption identifier="heavylifting"/>
+                <TalentOption identifier="retrofit"/>
+                <TalentOption identifier="engineengineer"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="6">
+                <TalentOption identifier="iamthatguy"/>
+                <TalentOption identifier="mudraptorwrestler"/>
+                <TalentOption identifier="foolhardy"/>
+                <TalentOption identifier="berserker"/>
+                <TalentOption identifier="multifunctional"/>
+                <TalentOption identifier="toolmaintenance"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="miner" type="specialization" requires="mechanic_primary" blocks="machinist">
+            <TalentOptions>
+                <TalentOption identifier="miner"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="daringdolphin"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="residualwaste"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="machinist" type="specialization" requires="mechanic_primary" blocks="miner">
+            <TalentOptions>
+                <TalentOption identifier="tinkerer"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="pumpndump"/>
+            </TalentOptions>
+            <TalentOptions>
+                <TalentOption identifier="quickfixer"/>
+            </TalentOptions>
+        </SubTree>
+        <SubTree identifier="recipes" type="primary" >
+            <TalentOptions requiredtalents="2" maxchosentalents="4">
+                <TalentOption identifier="safetyfirst"/>
+                <TalentOption identifier="ironman"/>
+                <TalentOption identifier="letitdrain"/>
+                <TalentOption identifier="modularrepairs"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="3">
+                <TalentOption identifier="robotics"/>
+                <TalentOption identifier="ironstorm"/>
+                <TalentOption identifier="powerarmorrecipe"/>
+            </TalentOptions>
+        </SubTree>
+    </TalentTree>
+</Override>
