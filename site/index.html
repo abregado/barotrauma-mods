@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barotrauma mods</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f1418; --card:#172027; --line:#26333d; --text:#dbe4ea; --muted:#8fa1ad; --accent:#4fc3a1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { margin: 0 0 8px; font-size: 2rem; }
+  header p { color: var(--muted); margin: 0 0 12px; }
+  nav a { color: var(--accent); margin-right: 14px; text-decoration: none; }
+  .mod { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-top: 24px; }
+  .mod h2 { margin: 0; }
+  .tagline { margin: 4px 0 0; font-size: 1.1rem; }
+  .meta { color: var(--muted); font-size: .9rem; margin: 4px 0 12px; }
+  .status { border-left: 3px solid #d9a441; padding: 4px 10px; color: #e8c98a; }
+  li { margin: 4px 0; }
+  .links { margin-top: 16px; }
+  .button { display:inline-block; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--text); text-decoration:none; margin: 0 8px 8px 0; }
+  .button:hover { border-color: var(--accent); }
+  .button.primary { background: var(--accent); color: #062018; border-color: var(--accent); font-weight: 600; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Barotrauma mods</h1>
+  <p>Small quality-of-life mods and a talent tree rework for Barotrauma. Each one is on the Steam Workshop and can be used on its own.</p>
+  <nav><a href="#behaviouraltalents">BehaviouralTalents</a> <a href="#maxmats">MaxMats</a> <a href="#medisil">MediSil</a> <a href="#morepockets">MorePockets</a></nav>
+</header>
+
+<section class="mod" id="behaviouraltalents">
+  <h2>BehaviouralTalents</h2>
+  <p class="tagline">Talent trees where your personality changes how you play.</p>
+  <p class="meta">Version 1.0.5 &middot; built for Barotrauma 1.0.8.0</p>
+  <p class="status">Being reworked for 1.15. The current Workshop release targets an older game version.</p>
+  <p>Every job gets <strong>personality traits</strong>: pick-one boxes where you choose how your character behaves, and the trait rewards you for playing that way.</p>
+<ul><li><strong>Captain</strong> (Attitude): <em>Angry Leader</em> drives the crew to learn faster but grates on you inside the sub; <em>Delegator</em> lets the crew learn while you're out, but you hate being alone.</li><li><strong>Medical Doctor</strong> (Attitude): <em>Calming Presence</em> settles the minds of crew nearby; <em>Neurotic</em> makes them faster and quicker to learn, but uneasy. (Blood Work): <em>Bloody Business</em> or <em>Blood Donor</em> change how alien blood works.</li><li><strong>Security Officer</strong> (Hunting Style): <em>Solo Hunter</em> or <em>Shepherd</em> outside the sub. (Gunnery Style): <em>Tandem Fire</em> or <em>Gunner's Flow</em> on the turrets.</li><li><strong>Engineer</strong> (Attitude): the smart-ass lectures security (<em>Well, Actually</em>) or the doctor (<em>Second Opinion</em>); they learn, get annoyed, and any Assistant listening learns too.</li><li><strong>Mechanic</strong> (Attitude): <em>Grumpy</em> or <em>Knows Better</em>: bicker with the right people and you both learn faster, but monsters hear you.</li><li><strong>Assistant</strong> (Escape Strategy, Swimming History, Loyalty): pick how you survive and whose trade you follow.</li></ul>
+<p>Primary trees are regrouped into themed rows, and crafting talents live in each job's crafting tree. Use the talent viewer below to browse the trees side by side with vanilla.</p>
+  <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2951740343">Steam Workshop</a> <a class="button primary" href="talent-viewer.html">Open the talent viewer</a></p>
+</section>
+
+<section class="mod" id="maxmats">
+  <h2>MaxMats</h2>
+  <p class="tagline">Materials stack to 63 in containers.</p>
+  <p class="meta">Version 1.0.5 &middot; built for Barotrauma 1.15.38.1</p>
+  
+  <p>Raw materials, med-plants, seeds and plant products stack up to <strong>63</strong> in cabinets, crates and other containers, so your storage holds a lot more. Your own inventory keeps the vanilla stack limits.</p>
+<p>Generated from the current game files, so it keeps every other vanilla stat.</p>
+  <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2950162761">Steam Workshop</a></p>
+</section>
+
+<section class="mod" id="medisil">
+  <h2>MediSil</h2>
+  <p class="tagline">Silhouette icons for medicines, poisons and buffs.</p>
+  <p class="meta">Version 1.0.1 &middot; built for Barotrauma 1.15.38.1</p>
+  
+  <p>Gives medicines, poisons and buff items distinct <strong>silhouette inventory icons</strong>, so you can tell them apart at a glance in a crowded medical cabinet or a panicked moment.</p>
+<p>Only the icons change: the items themselves are vanilla.</p>
+  <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2955879358">Steam Workshop</a></p>
+</section>
+
+<section class="mod" id="morepockets">
+  <h2>MorePockets</h2>
+  <p class="tagline">Pockets and tool loops on job uniforms.</p>
+  <p class="meta">Version 1.0.1 &middot; built for Barotrauma 1.15.38.1</p>
+  
+  <p>Job uniforms get somewhere to keep the things you always carry:</p>
+<ul><li><strong>Captain:</strong> revolver holster, pipe and tobacco pouch.</li><li><strong>Security Officer:</strong> 2 small-item pockets.</li><li><strong>Engineer:</strong> screwdriver loop and 2 small-item pockets.</li><li><strong>Mechanic:</strong> wrench loop and 2 small-item pockets.</li><li><strong>Assistant:</strong> 4 small-item pockets.</li></ul>
+<p>Built with item extensions rather than overrides, so the uniforms keep all their vanilla stats and look.</p>
+  <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2928763712">Steam Workshop</a></p>
+</section>
+<footer>Barotrauma is made by FakeFish and Undertow Games. Talent icons in the viewer are the game's own art.</footer>
+</main>
+</body>
+</html>

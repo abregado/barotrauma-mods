@@ -2,25 +2,25 @@
 <Override>
     <TalentTree jobidentifier="assistant">
         <SubTree identifier="assistant_primary" nameidentifier="talenttree.primary" type="primary">
-            <TalentOptions requiredtalents="1" maxchosentalents="6">
+            <TalentOptions requiredtalents="1" maxchosentalents="5">
                 <TalentOption identifier="playingcatchup"/>
-                <TalentOption identifier="mailman"/>
-                <TalentOption identifier="skedaddle"/>
                 <TalentOption identifier="crewlayabout"/>
                 <TalentOption identifier="inspiringtunes"/>
-                <TalentOption identifier="nonthreatening"/>
-                <ShowCaseTalent identifier="swimtype">
-                    <TalentOption identifier="swimminginstructor"/>
-                    <TalentOption identifier="panicspeed"/>
+                <TalentOption identifier="peerlearning"/>
+                <ShowCaseTalent identifier="escapestrategy">
+                    <TalentOption identifier="skedaddle"/>
+                    <TalentOption identifier="nonthreatening"/>
                 </ShowCaseTalent>
             </TalentOptions>
-            <TalentOptions requiredtalents="0" maxchosentalents="6">
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
                 <TalentOption identifier="revengesquad"/>
                 <TalentOption identifier="thewaitinglist"/>
                 <TalentOption identifier="insurancepolicy"/>
                 <TalentOption identifier="anappleaday"/>
-                <TalentOption identifier="peerlearning"/>
-                <TalentOption identifier="loyalassistant"/>
+                <ShowCaseTalent identifier="swimtype">
+                    <TalentOption identifier="swimminginstructor"/>
+                    <TalentOption identifier="panicspeed"/>
+                </ShowCaseTalent>
             </TalentOptions>
         </SubTree>
         <SubTree identifier="apprentice" type="specialization" requires="assistant_primary" blocks="clown">
@@ -34,7 +34,10 @@
                 </ShowCaseTalent>
             </TalentOptions>
             <TalentOptions>
-                <TalentOption identifier="journeyman"/>
+                <ShowCaseTalent identifier="loyalty">
+                    <TalentOption identifier="journeyman"/>
+                    <TalentOption identifier="disloyalscum"/>
+                </ShowCaseTalent>
             </TalentOptions>
             <TalentOptions>
                 <TalentOption identifier="graduationceremony"/>
@@ -52,9 +55,12 @@
             </TalentOptions>
         </SubTree>
         <SubTree identifier="recipes" type="primary">
-            <TalentOptions requiredtalents="2" maxchosentalents="6">
-                <TalentOption identifier="jackinthebox"/>
+            <TalentOptions requiredtalents="2" maxchosentalents="3">
                 <TalentOption identifier="logisticssystems"/>
+                <TalentOption identifier="bagitup"/>
+                <TalentOption identifier="loyalassistant"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="4">
                 <ShowCaseTalent identifier="ass-doctor-recipes">
                     <TalentOption identifier="plaguedoctor"/>
                     <TalentOption identifier="deliverysystem"/>

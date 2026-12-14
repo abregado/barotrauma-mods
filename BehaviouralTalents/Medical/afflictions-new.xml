@@ -1,4 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Override>
+<Afflictions>
+    <!-- Bloody Business: rest of the round (like vanilla bedsidemanner), slower oxygen and blood loss. -->
+    <Affliction
+            identifier="bloodybusinessbuff"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <!-- oxygenlow resistance is proven by the vanilla decreasedoxygenconsumption gene; bloodloss needs a test -->
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"
+                resistancefor="oxygenlow,bloodloss" minresistance="0.75" maxresistance="0.75"/>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,4" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
 
-</Override>
+    <!-- Blood Donor: hidden marker so each patient gives one Blood Pack per round. -->
+    <Affliction
+            identifier="blooddonormarker"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"/>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,2" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+
+    <!-- re-applied every 0.9 s while near the doctor, gone a second after leaving -->
+    <Affliction
+            identifier="calmingpresence"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="SkillGainSpeed" value="-0.05"/>
+            <StatusEffect target="Character" interval="1" disabledeltatime="true">
+                <ReduceAffliction identifier="psychosis" amount="0.3"/>
+            </StatusEffect>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,2" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <!-- re-applied every 0.9 s while near the doctor, gone a second after leaving -->
+    <Affliction
+            identifier="neurotic"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="SkillGainSpeed" value="0.15"/>
+            <StatValue stattype="MovementSpeed" value="0.15"/>
+            <StatusEffect target="Character" interval="1" disabledeltatime="true">
+                <Affliction identifier="psychosis" amount="0.15"/>
+            </StatusEffect>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="6,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+</Afflictions>

@@ -7,4 +7,96 @@
         </Description>
         <AddedRecipe itemidentifier="exosuit"/>
     </Talent>
+
+    <!--
+        grumpy: bickering with engineer,assistant within 300 units (3 m).
+        Group 1: each matching crewmate in range gets the "grumpy" buff, plus a hidden ping on
+        everyone near them. A nearby-characters effect can't filter by job, so the ping is how the
+        mechanic learns that someone matching is close; crewmates without this talent ignore it.
+        Group 2: when pinged, the mechanic gets the same buff. Separate pings keep the two talents apart.
+    -->
+    <Talent identifier="grumpy">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.grumpy">
+            <Replace tag="[job1]" value="jobname.engineer" color="gui.orange"/>
+            <Replace tag="[job2]" value="jobname.assistant" color="gui.orange"/>
+            <Replace tag="[skillamount]" value="15" color="gui.green"/>
+            <Replace tag="[soundamount]" value="50" color="gui.red"/>
+            <Replace tag="[speedamount]" value="5" color="gui.red"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="engineer,assistant" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="grumpy" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="grumpy_ping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="grumpy_ping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="grumpy" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--
+        knowsbetter: bickering with mechanic,assistant within 300 units (3 m).
+        Group 1: each matching crewmate in range gets the "knowsbetter" buff, plus a hidden ping on
+        everyone near them. A nearby-characters effect can't filter by job, so the ping is how the
+        mechanic learns that someone matching is close; crewmates without this talent ignore it.
+        Group 2: when pinged, the mechanic gets the same buff. Separate pings keep the two talents apart.
+    -->
+    <Talent identifier="knowsbetter">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.knowsbetter">
+            <Replace tag="[job1]" value="jobname.mechanic" color="gui.orange"/>
+            <Replace tag="[job2]" value="jobname.assistant" color="gui.orange"/>
+            <Replace tag="[skillamount]" value="15" color="gui.green"/>
+            <Replace tag="[soundamount]" value="50" color="gui.red"/>
+            <Replace tag="[speedamount]" value="5" color="gui.red"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="mechanic,assistant" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="knowsbetter" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="knowsbetter_ping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="knowsbetter_ping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="knowsbetter" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
 </Talents>

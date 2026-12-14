@@ -35,4 +35,109 @@
         </Effect>
         <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="6,7" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
     </Affliction>
+
+    <!-- re-applied every 0.9 s while the talent's condition holds, gone a second after it stops -->
+    <Affliction
+            identifier="angryleader"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="ExperienceGainMultiplier" value="0.35"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <!-- re-applied every 0.9 s while the talent's condition holds, gone a second after it stops -->
+    <Affliction
+            identifier="delegator"
+            type="talentbuff"
+            isbuff="true"
+            hideiconafterdelay="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            iconcolors="33,75,78;126,211,224;126,211,224;227,247,249">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="ExperienceGainMultiplier" value="0.15"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <!-- Alcohol version of The Shakes: given at round start, removed by the substance. -->
+    <Affliction
+            identifier="theshakes_alcohol"
+            type="talentdebuff"
+            isbuff="false"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            iconcolors="191,74,63;191,74,63;191,74,63;191,74,63">
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"
+                minscreenblur="0.3" maxscreenblur="0.3"
+                minscreendistort="0.15" maxscreendistort="0.15">
+            <StatValue stattype="MovementSpeed" value="-0.2"/>
+            <StatValue stattype="SkillGainSpeed" value="-0.05"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,0" sheetelementsize="128,128" color="191,74,63,255" origin="0,0"/>
+    </Affliction>
+
+    <!-- hidden: the alcohol shakes were already given this round -->
+    <Affliction
+            identifier="theshakes_alcohol_given"
+            type="talentdebuff"
+            isbuff="false"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"/>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,0" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+
+    <!-- Tobacco version of The Shakes: given at round start, removed by the substance. -->
+    <Affliction
+            identifier="theshakes_tobacco"
+            type="talentdebuff"
+            isbuff="false"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            iconcolors="191,74,63;191,74,63;191,74,63;191,74,63">
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"
+                minscreenblur="0.3" maxscreenblur="0.3"
+                minscreendistort="0.15" maxscreendistort="0.15">
+            <StatValue stattype="MovementSpeed" value="-0.2"/>
+            <StatValue stattype="SkillGainSpeed" value="-0.05"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,1" sheetelementsize="128,128" color="191,74,63,255" origin="0,0"/>
+    </Affliction>
+
+    <!-- hidden: the tobacco shakes were already given this round -->
+    <Affliction
+            identifier="theshakes_tobacco_given"
+            type="talentdebuff"
+            isbuff="false"
+            limbspecific="false"
+            maxstrength="1"
+            resetbetweenrounds="true"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1" strengthchange="0"/>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,1" sheetelementsize="128,128" origin="0,0"/>
+    </Affliction>
+
 </Afflictions>

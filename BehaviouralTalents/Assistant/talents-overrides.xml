@@ -25,69 +25,6 @@
         </AbilityGroupEffect>
     </Talent>
 
-    <Talent identifier="journeyman">
-        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="2,2" sheetelementsize="128,128"/>
-        <Description tag="talentdescription.journeyman">
-            <Replace tag="[skillamount]" value="10" color="gui.green"/>
-            <Replace tag="[skillspeedboost]" value="25" color="gui.green"/>
-        </Description>
-        <AbilityGroupInterval interval="0.9">
-            <Abilities>
-                <CharacterAbilityApplyStatusEffectsToApprenticeship>
-                    <StatusEffects>
-                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
-                            <Affliction identifier="journeyman" strength="1.0"/>
-                        </StatusEffect>
-                    </StatusEffects>
-                </CharacterAbilityApplyStatusEffectsToApprenticeship>
-            </Abilities>
-        </AbilityGroupInterval>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasTalent identifier="apprenticeship_captain"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="HelmSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="HelmSkillGainSpeed" value="0.25"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasTalent identifier="apprenticeship_doctor"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="MedicalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="MedicalSkillGainSpeed" value="0.25"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasTalent identifier="apprenticeship_security"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="WeaponsSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="WeaponsSkillGainSpeed" value="0.25"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasTalent identifier="apprenticeship_engineer"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="ElectricalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="ElectricalSkillGainSpeed" value="0.25"/>
-            </Abilities>
-        </AbilityGroupEffect>
-        <AbilityGroupEffect abilityeffecttype="None">
-            <Conditions>
-                <AbilityConditionHasTalent identifier="apprenticeship_mechanic"/>
-            </Conditions>
-            <Abilities>
-                <CharacterAbilityGiveStat stattype="MechanicalSkillBonus" value="10"/>
-                <CharacterAbilityGiveStat stattype="MechanicalSkillGainSpeed" value="0.25"/>
-            </Abilities>
-        </AbilityGroupEffect>
-    </Talent>
 
     <Talent identifier="loyalassistant">
         <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="4,3" sheetelementsize="128,128"/>

@@ -8,5 +8,160 @@
     </Description>
     <AddedRecipe itemidentifier="flamer"/>
     </Talent>
-</Talents>
 
+    <!--
+        wellactually: lecturing a securityofficer within 300 units (3 m), and any Assistant.
+        Same job detection as the Mechanic's Grumpy: the matching crewmate gets a buff plus a hidden
+        ping on everyone within 3 m of them, and only this talent reacts to its own ping.
+        The engineer's own reward (wellactually_engineer) lasts 180 s and is refreshed while lecturing.
+    -->
+    <Talent identifier="wellactually">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.wellactually">
+            <Replace tag="[job]" value="jobname.securityofficer" color="gui.orange"/>
+            <Replace tag="[skillamount]" value="15" color="gui.green"/>
+            <Replace tag="[damageamount]" value="10" color="gui.green"/>
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+            <Replace tag="[selfamount]" value="10" color="gui.green"/>
+            <Replace tag="[minutes]" value="3" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.engineeraudience">
+            <Replace tag="[assistant]" value="jobname.assistant" color="gui.orange"/>
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="securityofficer" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="wellactually" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="wellactually_ping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="wellactually_ping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="wellactually_engineer" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="assistant" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="engineeraudience" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="wellactually_aping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="wellactually_aping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="engineeraudience" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <!--
+        secondopinion: lecturing a medicaldoctor within 300 units (3 m), and any Assistant.
+        Same job detection as the Mechanic's Grumpy: the matching crewmate gets a buff plus a hidden
+        ping on everyone within 3 m of them, and only this talent reacts to its own ping.
+        The engineer's own reward (secondopinion_engineer) lasts 180 s and is refreshed while lecturing.
+    -->
+    <Talent identifier="secondopinion">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.secondopinion">
+            <Replace tag="[job]" value="jobname.medicaldoctor" color="gui.orange"/>
+            <Replace tag="[skillamount]" value="25" color="gui.green"/>
+            <Replace tag="[healamount]" value="15" color="gui.green"/>
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+            <Replace tag="[selfamount]" value="10" color="gui.green"/>
+            <Replace tag="[minutes]" value="3" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.engineeraudience">
+            <Replace tag="[assistant]" value="jobname.assistant" color="gui.orange"/>
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="medicaldoctor" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="secondopinion" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="secondopinion_ping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="secondopinion_ping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="secondopinion_engineer" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies jobs="assistant" maxdistance="300" allowself="false" requiresalive="true" nearbycharactersappliestoenemies="false">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="engineeraudience" strength="1.0"/>
+                        </StatusEffect>
+                        <StatusEffect type="OnAbility" target="NearbyCharacters" range="300" disabledeltatime="true">
+                            <Affliction identifier="secondopinion_aping" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="secondopinion_aping"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="engineeraudience" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+</Talents>

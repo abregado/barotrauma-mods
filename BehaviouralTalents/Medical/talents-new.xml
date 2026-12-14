@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Talents>
+    <!-- Header of the Blood Work pick-one box (ShowCaseTalent in trees.xml). -->
+    <Talent identifier="bloodwork">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,7" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.bloodwork">
+            <Replace tag="[item]" value="entityname.alienblood" color="gui.orange"/>
+        </Description>
+    </Talent>
+
     <Talent identifier="acidweapons">
         <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,5" sheetelementsize="128,128"/>
         <Description tag="talentdescription.unlockrecipe">
@@ -28,5 +36,47 @@
                 <CharacterAbilityGiveResistance resistanceid="acidburn" multiplier="0.65"/>
             </Abilities>
         </AbilityGroupEffect>
+    </Talent>
+
+    <!--
+        Attitude picks. Auras reach crewmates within 600 units (6 m, vanilla aura range), not the doctor.
+        Psychosis fades by 0.1/s on its own, so Neurotic's +0.15/s nets about +0.05/s (0 to 100 in about 33 min).
+    -->
+    <Talent identifier="calmingpresence">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.calmingpresence">
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+            <Replace tag="[amount]" value="5" color="gui.red"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false" requiresalive="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="calmingpresence" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="neurotic">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="6,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.neurotic">
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+            <Replace tag="[amount]" value="15" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="false" requiresalive="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="neurotic" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
     </Talent>
 </Talents>

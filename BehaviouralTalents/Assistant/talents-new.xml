@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Talents>
+    <!-- Header of the apprentice Loyalty pick-one box: Journeyman (vanilla) or Treacherous Assistant (vanilla). -->
+    <Talent identifier="loyalty">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.loyalty"/>
+    </Talent>
+
+    <!-- Header of the Escape Strategy pick-one box (ShowCaseTalent in trees.xml). -->
+    <Talent identifier="escapestrategy">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.escapestrategy"/>
+    </Talent>
+
     <Talent identifier="hammertime">
         <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="1,6" sheetelementsize="128,128"/>
         <Description tag="talentdescription.truepotentialtemporary">

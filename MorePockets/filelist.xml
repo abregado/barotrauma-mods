@@ -1,4 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="MorePockets" modversion="1.1.0" corepackage="False" steamworkshopid="2928763712" gameversion="1.15.38.1">
+<contentpackage name="MorePockets" modversion="1.0.1" corepackage="False" steamworkshopid="2928763712" gameversion="1.15.38.1" AccentColor="{R:255 G:255 B:255 A:255}">
   <ItemExtensions file="%ModDir%/itemextensions.xml" />
 </contentpackage>

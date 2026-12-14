@@ -1,5 +1,46 @@
 # Publishing to the Steam Workshop
 
+There are two ways to publish. **Local publishing from the game is the current default.**
+
+## A. From the game client (local)
+
+### One-time setup
+
+Link the repo's mod folders into the game's `LocalMods` folder:
+
+```powershell
+.\tools\link-localmods.ps1
+```
+
+This creates directory junctions (no admin rights needed), so the game loads the mods straight
+from the repo. The script refuses to replace a real folder. The game's old local copies from
+2026-12-13 are backed up in `<game>\LocalMods_backup_2026-12-13`.
+
+You're still subscribed to your own Workshop items, so the game sees two copies of each mod. In
+the mod list, enable the **local** copy (the one without the Workshop icon) and leave the
+Workshop copy disabled.
+
+### Each release
+
+1. Bump `modversion`:
+   - MaxMats / MediSil: in `patches/<Mod>.toml`, then run `python tools/build.py generate <Mod>`.
+   - MorePockets: in `MorePockets/filelist.xml`.
+2. Run `python tools/build.py validate` and test in-game.
+3. In the game: **Mods → Publish**, pick the mod. **Keep the version the dialog shows** (it's
+   read from the repo's `filelist.xml`), write a change note, and publish. To change the preview
+   image, click **Browse** and pick `workshop/<Mod>/preview.png` (kept outside the mod folder so
+   it isn't uploaded as mod content; max 1 MB).
+4. After publishing, the game rewrites the mod's `filelist.xml` in the repo: it re-saves
+   `modversion` and `steamworkshopid`. Check `git diff`, run `python tools/build.py validate`
+   (it regenerates MaxMats/MediSil filelists from `patches/<Mod>.toml`), and commit.
+
+Notes:
+- The game uploads everything in the mod folder except files starting with `.`. That's why
+  the patch specs live in `patches/`, not in the mod folders.
+- The game strips `steamworkshopid` and writes a correct `expectedhash` into the *uploaded* copy itself.
+
+## B. From GitHub Actions (SteamCMD)
+
 `.github/workflows/publish.yml` uploads MaxMats, MediSil and MorePockets to their **existing**
 Workshop items using SteamCMD. Title, description, preview image, tags and visibility on the
 Workshop page are left as they are. Only the files and a change note are updated.
@@ -39,7 +80,7 @@ In the GitHub repo: **Settings → Environments → New environment** named `ste
 ## Publishing a mod
 
 1. Bump `modversion`:
-   - MaxMats / MediSil: in `<Mod>/patches.toml`, then run `python tools/build.py generate <Mod>`.
+   - MaxMats / MediSil: in `patches/<Mod>.toml`, then run `python tools/build.py generate <Mod>`.
    - MorePockets: in `MorePockets/filelist.xml`.
 2. Run `python tools/build.py validate` locally (this also checks against your game install) and commit.
 3. Either:
@@ -65,8 +106,4 @@ invalidates them. The job then fails with a login error. Redo steps 1.2–1.3 an
 - The bundle strips `steamworkshopid` and `expectedhash` from `filelist.xml`. The game adds the
   workshop ID itself when it installs a mod. A wrong `expectedhash` makes the mod refuse to load,
   and when it's absent the game skips the check.
-- You can still publish from the game's Workshop menu instead. Copy `dist/<Mod>` (from
-  `python tools/build.py bundle`) into `LocalMods/` first.
-- To test locally, copy or symlink a mod folder into
-  `C:\Program Files (x86)\Steam\steamapps\common\Barotrauma\LocalMods\` and enable it in-game.
-  Unsubscribe from the Workshop version first so the two copies don't clash.
+- For local testing and in-game publishing, see section A (`tools/link-localmods.ps1`).

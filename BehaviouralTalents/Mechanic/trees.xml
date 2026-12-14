@@ -6,24 +6,25 @@
                 <TalentOption identifier="salvagecrew"/>
                 <TalentOption identifier="machinemaniac"/>
                 <TalentOption identifier="hullfixer"/>
-                <TalentOption identifier="oiledmachinery"/>
-                <TalentOption identifier="scrapsavant"/>
-                <TalentOption identifier="massproduction"/>
+                <TalentOption identifier="engineengineer"/>
+                <TalentOption identifier="retrofit"/>
+                <ShowCaseTalent identifier="attitude">
+                    <TalentOption identifier="grumpy"/>
+                    <TalentOption identifier="knowsbetter"/>
+                </ShowCaseTalent>
             </TalentOptions>
-            <TalentOptions requiredtalents="0" maxchosentalents="5">
+            <TalentOptions requiredtalents="0" maxchosentalents="4">
                 <TalentOption identifier="ballastdenizen"/>
                 <TalentOption identifier="powerarmor"/>
                 <TalentOption identifier="heavylifting"/>
-                <TalentOption identifier="retrofit"/>
-                <TalentOption identifier="engineengineer"/>
+                <TalentOption identifier="scrapsavant"/>
             </TalentOptions>
-            <TalentOptions requiredtalents="0" maxchosentalents="6">
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
                 <TalentOption identifier="iamthatguy"/>
                 <TalentOption identifier="mudraptorwrestler"/>
                 <TalentOption identifier="foolhardy"/>
                 <TalentOption identifier="berserker"/>
                 <TalentOption identifier="multifunctional"/>
-                <TalentOption identifier="toolmaintenance"/>
             </TalentOptions>
         </SubTree>
         <SubTree identifier="miner" type="specialization" requires="mechanic_primary" blocks="machinist">
@@ -59,6 +60,11 @@
                 <TalentOption identifier="robotics"/>
                 <TalentOption identifier="ironstorm"/>
                 <TalentOption identifier="powerarmorrecipe"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="3">
+                <TalentOption identifier="oiledmachinery"/>
+                <TalentOption identifier="massproduction"/>
+                <TalentOption identifier="toolmaintenance"/>
             </TalentOptions>
         </SubTree>
     </TalentTree>

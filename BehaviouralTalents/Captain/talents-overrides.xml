@@ -227,6 +227,12 @@
         <Description tag="talentdescription.secondhandsmoke">
             <Replace tag="[buffname]" value="afflictionname.psychosisresistance" color="gui.orange"/>
         </Description>
+        <Description tag="talentdescription.theshakes_tobacco">
+            <Replace tag="[affliction]" value="afflictionname.theshakes_tobacco" color="gui.red"/>
+            <Replace tag="[amount]" value="20" color="gui.red"/>
+            <Replace tag="[skillamount]" value="5" color="gui.red"/>
+            <Replace tag="[cure]" value="entityname.cigar" color="gui.orange"/>
+        </Description>
         <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,1" sheetelementsize="128,128"/>
         <AbilityGroupInterval interval="0.9">
             <Conditions>
@@ -240,6 +246,27 @@
                         </StatusEffect>
                     </StatusEffects>
                 </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <!-- The Shakes (tobacco): given once per round (marker resets between rounds) -->
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="theshakes_tobacco_given" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveAffliction affliction="theshakes_tobacco" strength="1" setvalue="true"/>
+                <CharacterAbilityGiveAffliction affliction="theshakes_tobacco_given" strength="1" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <!-- cured by smoking: a cigar in hand (matches identifier or tag) and its Psychosis Resistance -->
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="theshakes_tobacco"/>
+                <AbilityConditionHoldingItem tags="cigar"/>
+                <AbilityConditionHasAffliction afflictionidentifier="psychosisresistance"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityReduceAffliction affliction="theshakes_tobacco" amount="1"/>
             </Abilities>
         </AbilityGroupInterval>
         <AddedRecipe itemidentifier="cigar"/>
@@ -300,7 +327,64 @@
         </AbilityGroupEffect>
     </Talent>
 
+    <!-- Vanilla Drunken Sailor, plus The Shakes. -->
+    <Talent identifier="drunkensailor">
+        <Description tag="talentdescription.drunkensailor">
+            <Replace tag="[stunresistance]" value="75" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.unlockrecipe">
+            <Replace tag="[itemname]" value="entityname.rum" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.theshakes_alcohol">
+            <Replace tag="[affliction]" value="afflictionname.theshakes_alcohol" color="gui.red"/>
+            <Replace tag="[amount]" value="20" color="gui.red"/>
+            <Replace tag="[skillamount]" value="5" color="gui.red"/>
+            <Replace tag="[cure]" value="entityname.rum" color="gui.orange"/>
+        </Description>
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,0" sheetelementsize="128,128"/>
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="drunknodebuffs"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyResistance resistanceid="stun" multiplier="0.25"/>
+                <CharacterAbilityModifyResistance resistanceid="nausea" multiplier="0"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="1.0">
+            <Abilities>
+                <CharacterAbilityReplaceAffliction affliction="drunk" newaffliction="drunknodebuffs"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <!-- The Shakes (alcohol): given once per round (marker resets between rounds) -->
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="theshakes_alcohol_given" invert="true"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityGiveAffliction affliction="theshakes_alcohol" strength="1" setvalue="true"/>
+                <CharacterAbilityGiveAffliction affliction="theshakes_alcohol_given" strength="1" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <!-- cured by any alcohol: drunk, or drunknodebuffs once Drunken Sailor has converted it -->
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="theshakes_alcohol"/>
+                <AbilityConditionHasAffliction afflictionidentifier="drunk"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityReduceAffliction affliction="theshakes_alcohol" amount="1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="1.0">
+            <Conditions>
+                <AbilityConditionHasAffliction afflictionidentifier="theshakes_alcohol"/>
+                <AbilityConditionHasAffliction afflictionidentifier="drunknodebuffs"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityReduceAffliction affliction="theshakes_alcohol" amount="1"/>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AddedRecipe itemidentifier="rum"/>
+    </Talent>
 </Override>
-
-
-

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talent tree viewer</title>
+<style>
+  :root {
+    --bg: #12161a; --panel: #1b2127; --panel2: #232b33; --line: #33404b; --text: #d9dee3;
+    --muted: #8a96a2; --accent: #5fb3c9; --chosen: #e2b24a; --avail: #6fae6a; --locked: #4a535c;
+    --new: #7fd36b; --changed: #f0a040; --bad: #ff6b5b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, Segoe UI, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #0d1114; border-bottom: 1px solid var(--line);
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 600; }
+  select, button { background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+                   border-radius: 4px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--accent); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button.on { background: var(--accent); color: #071015; border-color: var(--accent); }
+  label.chk { display: flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+  .spacer { flex: 1; }
+  .count { color: var(--chosen); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px; align-items: start; }
+  .subtree { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+  .subtree.blocked { opacity: .55; }
+  .subtree h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+  .subtree h2 small { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .specs .subtree { margin-bottom: 0; }
+  .stage { border-top: 1px dashed var(--line); padding: 8px 0 4px; }
+  .stage:first-of-type { border-top: 0; }
+  .stage .rule { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .stage .rule b { color: var(--text); font-weight: 600; }
+  .stage .rule.done b { color: var(--avail); }
+  .items { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+  .tile { width: 84px; text-align: center; cursor: pointer; position: relative; user-select: none; }
+  .tile .ic { width: 56px; height: 56px; margin: 0 auto; border-radius: 8px; border: 2px solid var(--locked);
+              background: #0e1215; display: grid; place-items: center; overflow: hidden; }
+  .tile .ic img, .tile .ic .mask { width: 52px; height: 52px; }
+  .tile .ic .mask { -webkit-mask-size: contain; mask-size: contain; }
+  .tile .nm { font-size: 11px; margin-top: 3px; color: var(--muted); word-break: break-word; }
+  .tile.available .ic { border-color: var(--avail); }
+  .tile.available .nm { color: var(--text); }
+  .tile.chosen .ic { border-color: var(--chosen); box-shadow: 0 0 10px #e2b24a66; background: #2a2410; }
+  .tile.chosen .nm { color: var(--chosen); font-weight: 600; }
+  .tile.locked .ic img, .tile.locked .ic .mask { opacity: .35; filter: grayscale(1); }
+  .tile.missing .ic { border-color: var(--bad); border-style: dashed; color: var(--bad); font-size: 22px; }
+  .tile.missing .nm { color: var(--bad); }
+  .tile .badge { position: absolute; top: -3px; right: 8px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--panel); }
+  .tile .badge.new { background: var(--new); }
+  .tile .badge.override { background: var(--changed); }
+  .showcase { border: 1px solid var(--line); border-radius: 6px; padding: 6px 6px 2px; background: #161c21; }
+  .showcase .scname { font-size: 11px; color: var(--accent); margin: 0 0 4px 2px; }
+  .showcase .items { gap: 4px; }
+  aside { position: sticky; top: 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+          padding: 12px 14px; max-height: calc(100vh - 80px); overflow: auto; }
+  aside h3 { margin: 0 0 4px; font-size: 16px; }
+  aside .id { color: var(--muted); font: 12px ui-monospace, Consolas, monospace; }
+  aside .src { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; color: #071015; }
+  .src.vanilla { background: var(--muted); } .src.new { background: var(--new); } .src.override { background: var(--changed); }
+  .src.missing { background: var(--bad); }
+  aside .desc { margin: 10px 0; }
+  aside .desc p, .tip p { margin: 0 0 6px; }
+  aside .vanilla { border-left: 3px solid var(--muted); padding-left: 8px; color: var(--muted); }
+  aside .vanilla .lbl, aside .state .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  aside .state { margin: 8px 0; color: var(--muted); }
+  aside details summary { cursor: pointer; color: var(--accent); margin-top: 8px; }
+  aside pre { font: 11px/1.35 ui-monospace, Consolas, monospace; background: #0e1215; border: 1px solid var(--line);
+              padding: 8px; overflow: auto; white-space: pre; max-height: 50vh; }
+  .missing { color: var(--bad); }
+  .tip { position: fixed; z-index: 20; pointer-events: none; max-width: 340px; background: #0b0f12f2; border: 1px solid var(--accent);
+         border-radius: 6px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 20px #000a; display: none; }
+  .tip .t { font-weight: 600; margin-bottom: 4px; }
+  .tip .why { color: var(--muted); font-size: 12px; margin-top: 4px; font-style: italic; }
+  .extra { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+  .extra h2 { font-size: 13px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .extra p.note { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; }
+    aside { position: static; max-height: none; order: -1; }
+  }
+  .flash { animation: flash .4s; }
+  @keyframes flash { 0%,100% { transform: none; } 30% { transform: translateX(-3px); } 60% { transform: translateX(3px); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Talent tree viewer</h1>
+  <select id="variant" title="Which talent set to show"></select>
+  <div class="tabs" id="jobs"></div>
+  <label class="chk" title="Pick anything, ignoring row and specialization rules"><input type="checkbox" id="free"> Ignore rules</label>
+  <button id="clear">Clear picks</button>
+  <span class="spacer"></span>
+  <span>Talents picked: <span class="count" id="count">0</span></span>
+</header>
+<main>
+  <div id="tree"></div>
+  <aside id="inspector"><p style="color:var(--muted)">Hover a talent to see its details here. Click to pick it or remove it.</p>
+    <div class="legend"><span><i style="background:var(--new)"></i>new in mod</span><span><i style="background:var(--changed)"></i>changed by mod</span></div>
+  </aside>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// localStorage is unavailable in some contexts (data: URLs, privacy modes): fall back to memory.
+const localStorage = (() => {
+  try { const s = window.localStorage; s.setItem("tv:probe", "1"); s.removeItem("tv:probe"); return s; }
+  catch { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; }
+})();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const state = {
+  variant: localStorage.getItem("tv:variant") || DATA.variants[DATA.variants.length - 1].id,
+  job: localStorage.getItem("tv:job") || "captain",
+  free: localStorage.getItem("tv:free") === "1",
+};
+if (!DATA.variants.some(v => v.id === state.variant)) state.variant = DATA.variants[0].id;
+
+const variant = () => DATA.variants.find(v => v.id === state.variant);
+const tree = () => variant().trees[state.job];
+const pickKey = () => `tv:picks:${state.variant}:${state.job}`;
+const loadPicks = () => new Set(JSON.parse(localStorage.getItem(pickKey()) || "[]"));
+const savePicks = picks => localStorage.setItem(pickKey(), JSON.stringify([...picks]));
+const talent = id => variant().talents[id];
+const tname = id => (talent(id) || {}).name || id;
+
+// ---------------------------------------------------------------- rules
+// Mirrors the game's TalentOptions: a row unlocks once the previous row has `required` picks,
+// and allows at most `max` picks. A specialization needs every row of the subtrees it `requires`
+// to be complete, and picking in one specialization locks the ones it `blocks` (either direction).
+// Assumption: a ShowCaseTalent group allows one pick (the game shows it as a single slot).
+function itemIds(item) { return item.talent ? [item.talent] : item.options; }
+
+function blocksEachOther(a, b) { return a.blocks.includes(b.id) || b.blocks.includes(a.id); }
+
+// Keep only picks that are legal, resolving in tree order (earlier rows and subtrees win).
+function validate(picks) {
+  if (state.free) return new Set(picks);
+  const valid = new Set(), complete = {}, used = new Set();
+  for (const st of tree().subtrees) {
+    let open = st.requires.every(r => complete[r])
+      && !tree().subtrees.some(o => o !== st && used.has(o.id) && blocksEachOther(o, st));
+    let allDone = true;
+    for (const stage of st.stages) {
+      let n = 0;
+      if (open) for (const item of stage.items) {
+        for (const id of itemIds(item)) {
+          if (picks.has(id) && n < stage.max && !valid.has(id)) { valid.add(id); n++; used.add(st.id); if (item.showcase) break; }
+        }
+      }
+      if (n < stage.required) { allDone = false; open = false; }
+    }
+    complete[st.id] = allDone;
+  }
+  return valid;
+}
+
+// Status of every talent slot given a valid pick set: chosen | available | locked (+ reason).
+function evaluate(picks) {
+  const out = {}, complete = {}, info = {};
+  const used = new Set(tree().subtrees.filter(st => st.stages.some(s => s.items.some(i => itemIds(i).some(id => picks.has(id))))).map(st => st.id));
+  for (const st of tree().subtrees) {
+    const missingReq = st.requires.filter(r => !complete[r]);
+    const blocker = tree().subtrees.find(o => o !== st && used.has(o.id) && blocksEachOther(o, st));
+    info[st.id] = { blocked: !!blocker && !used.has(st.id), blocker };
+    let prevOk = true, allDone = true;
+    st.stages.forEach((stage, si) => {
+      const n = stage.items.reduce((a, i) => a + itemIds(i).filter(id => picks.has(id)).length, 0);
+      stage._n = n;
+      for (const item of stage.items) {
+        const scTaken = item.showcase && item.options.some(id => picks.has(id));
+        for (const id of itemIds(item)) {
+          let s;
+          if (picks.has(id)) s = { st: "chosen" };
+          else if (state.free) s = { st: "available" };
+          else if (missingReq.length) s = { st: "locked", why: `Complete ${missingReq.map(r => subtreeName(r)).join(", ")} first.` };
+          else if (blocker && !used.has(st.id)) s = { st: "locked", why: `Locked: you picked from ${blocker.name}.` };
+          else if (!prevOk) s = { st: "locked", why: "Complete the row above first." };
+          else if (n >= stage.max) s = { st: "locked", why: `Row is full (max ${stage.max}).` };
+          else if (scTaken) s = { st: "locked", why: `Only one ${tname(item.showcase)} option.` };
+          else s = { st: "available" };
+          out[id] = s;
+        }
+      }
+      if (n < stage.required) { allDone = false; prevOk = false; }
+    });
+    complete[st.id] = allDone;
+  }
+  return { status: out, info };
+}
+
+function subtreeName(id) { const s = tree().subtrees.find(x => x.id === id); return s ? s.name : id; }
+
+// ---------------------------------------------------------------- rendering
+function iconHtml(t) {
+  if (!t) return "?";
+  const src = t.icon && DATA.icons[t.icon];
+  if (!src) return "?";
+  if (t.tint) {
+    const [r, g, b] = t.tint.split(",").map(x => Math.round(parseFloat(x) * 255));
+    return `<div class="mask" style="background:rgb(${r},${g},${b});-webkit-mask-image:url(${src});mask-image:url(${src})"></div>`;
+  }
+  return `<img src="${src}" alt="">`;
+}
+
+function tileHtml(id, status) {
+  const t = talent(id);
+  if (!t) return `<div class="tile missing" data-id="${esc(id)}"><div class="ic">✕</div><div class="nm">${esc(id)}</div></div>`;
+  const badge = t.source !== "vanilla" ? `<span class="badge ${t.source}"></span>` : "";
+  return `<div class="tile ${status.st}" data-id="${esc(id)}">${badge}<div class="ic">${iconHtml(t)}</div><div class="nm">${esc(t.name)}</div></div>`;
+}
+
+function subtreeHtml(st, ev) {
+  const rows = st.stages.map(stage => {
+    const done = stage._n >= stage.required;
+    const rule = stage.max > 1 || stage.items.length > 1
+      ? `Pick <b>${stage._n}</b> · need ${stage.required}, max ${stage.max}` : (done ? "<b>✓</b>" : "Pick 1");
+    const items = stage.items.map(item => item.talent ? tileHtml(item.talent, ev.status[item.talent])
+      : `<div class="showcase" data-id="${esc(item.showcase)}"><div class="scname">${esc(tname(item.showcase))} · pick one</div><div class="items">${item.options.map(id => tileHtml(id, ev.status[id])).join("")}</div></div>`).join("");
+    return `<div class="stage"><div class="rule ${done ? "done" : ""}">${rule}</div><div class="items">${items}</div></div>`;
+  }).join("");
+  const kind = st.type === "primary" ? "primary" : "specialization";
+  const extra = st.requires.length ? ` · needs ${st.requires.map(subtreeName).join(", ")}` : "";
+  return `<section class="subtree ${ev.info[st.id].blocked ? "blocked" : ""}"><h2>${esc(st.name)} <small>${kind}${esc(extra)}</small></h2>${rows}</section>`;
+}
+
+function extrasHtml() {
+  const v = variant(), t = tree(), inTree = new Set();
+  t.subtrees.forEach(st => st.stages.forEach(s => s.items.forEach(i => { if (i.showcase) inTree.add(i.showcase); itemIds(i).forEach(id => inTree.add(id)); })));
+  let html = "";
+  const missing = [...inTree].filter(id => !v.talents[id]);
+  if (missing.length) html += `<div class="extra"><h2 class="missing">Missing talents</h2><p class="note">The tree lists these, but no talent with this identifier exists. The game will fail to load them.</p><div class="items">${missing.map(id => tileHtml(id, {})).join("")}</div></div>`;
+  if (v.id !== "vanilla") {
+    const dropped = Object.entries(DATA.vanillaJobs).filter(([id, job]) => job === state.job && !inTree.has(id)).map(([id]) => id);
+    if (dropped.length) html += `<div class="extra"><h2>Vanilla talents not in this tree</h2><p class="note">In the vanilla ${esc(t.name)} tree, but nowhere in this one.</p><div class="items">${dropped.map(id => tileHtml(id, { st: "locked" })).join("")}</div></div>`;
+  }
+  return html;
+}
+
+let picks = new Set();
+
+function render() {
+  const t = tree();
+  if (!t) { $("#tree").innerHTML = `<p>No tree for ${esc(state.job)} in this variant.</p>`; return; }
+  picks = validate(picks);
+  savePicks(picks);
+  const ev = evaluate(picks);
+  const prim = t.subtrees.filter(s => s.type === "primary"), spec = t.subtrees.filter(s => s.type !== "primary");
+  $("#tree").innerHTML = prim.map(s => subtreeHtml(s, ev)).join("")
+    + (spec.length ? `<div class="specs">${spec.map(s => subtreeHtml(s, ev)).join("")}</div>` : "")
+    + `<div style="height:14px"></div>` + extrasHtml();
+  $("#count").textContent = picks.size;
+  lastEval = ev;
+}
+let lastEval = null;
+
+function renderControls() {
+  $("#variant").innerHTML = DATA.variants.map(v => `<option value="${v.id}" ${v.id === state.variant ? "selected" : ""}>${esc(v.label)}</option>`).join("");
+  const jobs = Object.keys(variant().trees);
+  if (!jobs.includes(state.job)) state.job = jobs[0];
+  $("#jobs").innerHTML = jobs.map(j => `<button data-job="${j}" class="${j === state.job ? "on" : ""}">${esc(variant().trees[j].name)}</button>`).join("");
+  $("#free").checked = state.free;
+}
+
+function switchTo() {
+  localStorage.setItem("tv:variant", state.variant); localStorage.setItem("tv:job", state.job);
+  renderControls(); picks = loadPicks(); render();
+}
+
+// ---------------------------------------------------------------- details
+function detailsHtml(id) {
+  const t = talent(id), st = lastEval && lastEval.status[id];
+  if (!t) return `<h3>${esc(id)}<span class="src missing">missing</span></h3><p class="missing">No talent with this identifier exists in this variant.</p>`;
+  const label = { vanilla: "vanilla", new: "new in mod", override: "changed by mod" }[t.source];
+  let h = `<h3>${esc(t.name)}<span class="src ${t.source}">${label}</span></h3><div class="id">${esc(id)}</div>`;
+  h += `<div class="desc">${t.desc.map(d => `<p>${d}</p>`).join("") || "<p><i>No description.</i></p>"}</div>`;
+  if (t.vanilla) h += `<div class="vanilla"><div class="lbl">Vanilla</div>${t.vanilla.map(d => `<p>${d}</p>`).join("")}</div>`;
+  if (st) h += `<div class="state"><span class="lbl">Status:</span> ${st.st}${st.why ? " — " + esc(st.why) : ""}</div>`;
+  h += `<details><summary>XML</summary><pre>${esc(t.xml)}</pre></details>`;
+  return h;
+}
+
+function tipHtml(id) {
+  const t = talent(id), st = lastEval && lastEval.status[id];
+  if (!t) return `<div class="t missing">${esc(id)}</div><div>Missing talent.</div>`;
+  return `<div class="t">${esc(t.name)}</div>${t.desc.map(d => `<p>${d}</p>`).join("")}${st && st.why ? `<div class="why">${esc(st.why)}</div>` : ""}`;
+}
+
+// ---------------------------------------------------------------- events
+$("#variant").onchange = e => { state.variant = e.target.value; switchTo(); };
+$("#jobs").onclick = e => { const b = e.target.closest("button"); if (b) { state.job = b.dataset.job; switchTo(); } };
+$("#free").onchange = e => { state.free = e.target.checked; localStorage.setItem("tv:free", state.free ? "1" : "0"); render(); };
+$("#clear").onclick = () => { picks = new Set(); render(); };
+
+const tip = $("#tip");
+$("#tree").addEventListener("mouseover", e => {
+  const tile = e.target.closest(".tile"); if (!tile) return;
+  const id = tile.dataset.id;
+  tip.innerHTML = tipHtml(id); tip.style.display = "block";
+  $("#inspector").innerHTML = detailsHtml(id);
+});
+$("#tree").addEventListener("mousemove", e => {
+  if (tip.style.display !== "block") return;
+  const pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = Math.max(8, e.clientY - h - pad);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+$("#tree").addEventListener("mouseout", e => { if (e.target.closest(".tile") && !e.relatedTarget?.closest?.(".tile")) tip.style.display = "none"; });
+$("#tree").addEventListener("click", e => {
+  const tile = e.target.closest(".tile"); if (!tile || tile.classList.contains("missing")) return;
+  const id = tile.dataset.id, st = lastEval.status[id];
+  if (!st) return;
+  if (st.st === "chosen") picks.delete(id);
+  else if (st.st === "available") picks.add(id);
+  else { tile.classList.remove("flash"); void tile.offsetWidth; tile.classList.add("flash"); return; }
+  render();
+  const again = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
+  if (again) { $("#inspector").innerHTML = detailsHtml(id); tip.innerHTML = tipHtml(id); }
+});
+
+switchTo();
+</script>
+</body>
+</html>

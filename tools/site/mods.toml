@@ -1,0 +1,65 @@
+# Text for the GitHub Pages site (python tools/build_site.py -> site/).
+# Name, version, game version and Workshop id come from each mod's filelist.xml.
+# Order here is the order on the page.
+
+[site]
+title = "Barotrauma mods"
+intro = """
+Small quality-of-life mods and a talent tree rework for Barotrauma.
+Each one is on the Steam Workshop and can be used on its own.
+"""
+
+[[mod]]
+dir = "BehaviouralTalents"
+tagline = "Talent trees where your personality changes how you play."
+status = "Being reworked for 1.15. The current Workshop release targets an older game version."
+viewer = true
+body = """
+Every job gets **personality traits**: pick-one boxes where you choose how your character behaves,
+and the trait rewards you for playing that way.
+
+- **Captain** (Attitude): *Angry Leader* drives the crew to learn faster but grates on you inside the sub; *Delegator* lets the crew learn while you're out, but you hate being alone.
+- **Medical Doctor** (Attitude): *Calming Presence* settles the minds of crew nearby; *Neurotic* makes them faster and quicker to learn, but uneasy. (Blood Work): *Bloody Business* or *Blood Donor* change how alien blood works.
+- **Security Officer** (Hunting Style): *Solo Hunter* or *Shepherd* outside the sub. (Gunnery Style): *Tandem Fire* or *Gunner's Flow* on the turrets.
+- **Engineer** (Attitude): the smart-ass lectures security (*Well, Actually*) or the doctor (*Second Opinion*); they learn, get annoyed, and any Assistant listening learns too.
+- **Mechanic** (Attitude): *Grumpy* or *Knows Better*: bicker with the right people and you both learn faster, but monsters hear you.
+- **Assistant** (Escape Strategy, Swimming History, Loyalty): pick how you survive and whose trade you follow.
+
+Primary trees are regrouped into themed rows, and crafting talents live in each job's crafting tree.
+Use the talent viewer below to browse the trees side by side with vanilla.
+"""
+
+[[mod]]
+dir = "MaxMats"
+tagline = "Materials stack to 63 in containers."
+body = """
+Raw materials, med-plants, seeds and plant products stack up to **63** in cabinets, crates and other containers,
+so your storage holds a lot more. Your own inventory keeps the vanilla stack limits.
+
+Generated from the current game files, so it keeps every other vanilla stat.
+"""
+
+[[mod]]
+dir = "MediSil"
+tagline = "Silhouette icons for medicines, poisons and buffs."
+body = """
+Gives medicines, poisons and buff items distinct **silhouette inventory icons**, so you can tell them apart at a
+glance in a crowded medical cabinet or a panicked moment.
+
+Only the icons change: the items themselves are vanilla.
+"""
+
+[[mod]]
+dir = "MorePockets"
+tagline = "Pockets and tool loops on job uniforms."
+body = """
+Job uniforms get somewhere to keep the things you always carry:
+
+- **Captain:** revolver holster, pipe and tobacco pouch.
+- **Security Officer:** 2 small-item pockets.
+- **Engineer:** screwdriver loop and 2 small-item pockets.
+- **Mechanic:** wrench loop and 2 small-item pockets.
+- **Assistant:** 4 small-item pockets.
+
+Built with item extensions rather than overrides, so the uniforms keep all their vanilla stats and look.
+"""

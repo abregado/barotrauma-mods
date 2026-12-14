@@ -78,14 +78,91 @@
             <Replace tag="[amount]" value="50" color="gui.green"/>
         </Description>
         <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,6" sheetelementsize="128,128"/>
+        <!-- checks the target, like vanilla Beat Cop: an enemy that is inside our own submarine -->
         <AbilityGroupEffect abilityeffecttype="OnAttack">
             <Conditions>
-                <AbilityConditionInHull/>
-                <AbilityConditionCharacter targettype="Enemy"/>
+                <AbilityConditionCharacter targettypes="Enemy,InFriendlySubmarine"/>
             </Conditions>
             <Abilities>
                 <CharacterAbilityModifyAttackData addeddamagemultiplier="0.5"/>
             </Abilities>
         </AbilityGroupEffect>
+    </Talent>
+
+    <!--
+        Attitude picks. Psychosis fades by 0.1/s on its own (max 100), so +0.4/s nets about +0.3/s:
+        0 to 100 in about 5.5 minutes of exposure. "Near" is 600 units (6 m, vanilla aura range),
+        "alone" is 2000 units (20 m, vanilla Lone Wolf).
+    -->
+    <Talent identifier="angryleader">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="0,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.angryleader">
+            <Replace tag="[amount]" value="35" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.angryleadercost">
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="false" requiresalive="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="angryleader" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="1">
+            <Conditions>
+                <AbilityConditionInSubmarine submarinetype="Player"/>
+                <AbilityConditionAllyNearby distance="600"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="psychosis" amount="0.4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
+
+    <Talent identifier="delegator">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="7,6" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.delegator">
+            <Replace tag="[amount]" value="15" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.delegatorcost">
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies allowself="false" requiresalive="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="delegator" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+        <AbilityGroupInterval interval="1">
+            <Conditions>
+                <AbilityConditionInSubmarine submarinetype="Player" invert="true"/>
+                <AbilityConditionAllyNearby distance="2000" truthywhen="NoCharacterMatches"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="psychosis" amount="0.4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupInterval>
     </Talent>
 </Talents>

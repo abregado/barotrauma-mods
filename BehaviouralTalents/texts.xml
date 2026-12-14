@@ -49,7 +49,7 @@
     <talentdescription.weaponqualityall>All crew members craft weapons at [amount] higher quality.</talentdescription.weaponqualityall>
     <talentdescription.rodandbatteryqualityall>All crew members craft fuel rods and batteries at [amount] higher quality.</talentdescription.rodandbatteryqualityall>
     <talentdescription.toolmaintenanceall>You and all crew members can craft tools at [amount] higher quality.</talentdescription.toolmaintenanceall>
-    <talentdescription.extradamageinsub>When in a sub or station, deal [amount]% extra damage to enemies.</talentdescription.extradamageinsub>
+    <talentdescription.extradamageinsub>Deal [amount]% extra damage to enemies inside your submarine.</talentdescription.extradamageinsub>
     <talentdescription.swimtype>In the past, you had a traumatic experience with open water.</talentdescription.swimtype>
     <talentdescription.panicspeed>When in the open ocean and there are no other crew nearby, swim [amount]% faster.</talentdescription.panicspeed>
     <talentdescription.swimminginstructor>When in the open ocean and you are not alone, you and everyone nearby swim [amount]% faster.</talentdescription.swimminginstructor>
@@ -68,6 +68,110 @@
     <talentdescription.secondhandsmoke>When you smoke heavily, nearby allies gain [buffname].</talentdescription.secondhandsmoke>
     <talentdescription.ammoboughtcheaper>‖color:gui.orange‖Ammunition‖end‖ can be bought [amount]% cheaper.</talentdescription.ammoboughtcheaper>
     <talentdescription.recipesfromjob>A recipe talent from the [job] tree.</talentdescription.recipesfromjob>
+
+    <talentname.bloodwork>Blood Work</talentname.bloodwork>
+    <talentdescription.bloodwork>Choose how you use [item]. You may only pick one.</talentdescription.bloodwork>
+    <talentdescription.bt_bloodybusiness>When you inject a crewmate with [item], they lose blood and oxygen [amount]% slower for the rest of the round.</talentdescription.bt_bloodybusiness>
+    <talentdescription.bt_bloodybusinesscost>That injection also causes twice the [affliction].</talentdescription.bt_bloodybusinesscost>
+    <talentdescription.bt_oncepercrewmember>Works once per crewmate per round.</talentdescription.bt_oncepercrewmember>
+    <talentdescription.bt_blooddonor>When you inject a crewmate with [item], its [affliction] lasts [multiplier] times as long, and you get a [bloodpack].</talentdescription.bt_blooddonor>
+    <talentdescription.bt_blooddonorlimit>You get one [bloodpack] per crewmate per round.</talentdescription.bt_blooddonorlimit>
+    <afflictionname.bloodybusinessbuff>Thickened Blood</afflictionname.bloodybusinessbuff>
+    <afflictiondescription.bloodybusinessbuff>The alien blood is still working. You lose blood and oxygen much more slowly.</afflictiondescription.bloodybusinessbuff>
+    <afflictionname.blooddonormarker>Blood Donated</afflictionname.blooddonormarker>
+    <afflictiondescription.blooddonormarker>Already gave a blood pack this round.</afflictiondescription.blooddonormarker>
+
+    <talentname.gunnerystyle>Gunnery Style</talentname.gunnerystyle>
+    <talentdescription.gunnerystyle>Choose how you man the guns. You may only pick one.</talentdescription.gunnerystyle>
+    <talentname.gunnersflow>Gunner's Flow</talentname.gunnersflow>
+    <talentdescription.gunnersflow>While manning a turret with no crewmates nearby, your turret attacks deal [amount]% more damage.</talentdescription.gunnersflow>
+    <talentname.huntingstyle>Hunting Style</talentname.huntingstyle>
+    <talentdescription.huntingstyle>Choose how you fight outside the submarine. You may only pick one.</talentdescription.huntingstyle>
+    <talentname.solohunter>Solo Hunter</talentname.solohunter>
+    <talentdescription.solohunter>When outside the submarine with no crewmates nearby, deal [amount]% more damage (turrets excluded).</talentdescription.solohunter>
+    <talentname.shepherd>Shepherd</talentname.shepherd>
+    <talentdescription.shepherd>When outside the submarine with crewmates nearby, you and those crewmates take [amount]% less damage.</talentdescription.shepherd>
+    <afflictionname.shepherd>Shepherded</afflictionname.shepherd>
+    <afflictiondescription.shepherd>A Security Officer is watching your back. You take less damage.</afflictiondescription.shepherd>
+
+    <talentname.angryleader>Angry Leader</talentname.angryleader>
+    <talentdescription.angryleader>The rest of the crew gains [amount]% more experience.</talentdescription.angryleader>
+    <talentdescription.angryleadercost>While inside the submarine with crewmates near you, you slowly gain [affliction].</talentdescription.angryleadercost>
+    <talentname.delegator>Delegator</talentname.delegator>
+    <talentdescription.delegator>The rest of the crew gains [amount]% more experience.</talentdescription.delegator>
+    <talentdescription.delegatorcost>While outside the submarine with no crewmates nearby, you slowly gain [affliction].</talentdescription.delegatorcost>
+    <afflictionname.angryleader>Driven</afflictionname.angryleader>
+    <afflictiondescription.angryleader>The captain is furious, and everyone is working harder because of it. You gain more experience.</afflictiondescription.angryleader>
+    <afflictionname.delegator>Delegated</afflictionname.delegator>
+    <afflictiondescription.delegator>The captain trusts you to get on with it. You gain more experience.</afflictiondescription.delegator>
+
+    <talentdescription.theshakes_alcohol>At the start of each round you have [affliction]: blurred vision, [amount]% slower movement and [skillamount]% slower skill gain, until you drink alcohol such as [cure].</talentdescription.theshakes_alcohol>
+    <talentdescription.theshakes_tobacco>At the start of each round you have [affliction]: blurred vision, [amount]% slower movement and [skillamount]% slower skill gain, until you smoke a [cure].</talentdescription.theshakes_tobacco>
+    <afflictionname.theshakes_alcohol>The Shakes (alcohol)</afflictionname.theshakes_alcohol>
+    <afflictiondescription.theshakes_alcohol>Your hands are shaking and everything is a blur. You need a drink.</afflictiondescription.theshakes_alcohol>
+    <afflictionname.theshakes_tobacco>The Shakes (tobacco)</afflictionname.theshakes_tobacco>
+    <afflictiondescription.theshakes_tobacco>You're jittery and can't focus. You need a smoke.</afflictiondescription.theshakes_tobacco>
+    <afflictionname.theshakes_alcohol_given>The Shakes (alcohol, this round)</afflictionname.theshakes_alcohol_given>
+    <afflictiondescription.theshakes_alcohol_given>Already had the shakes this round.</afflictiondescription.theshakes_alcohol_given>
+    <afflictionname.theshakes_tobacco_given>The Shakes (tobacco, this round)</afflictionname.theshakes_tobacco_given>
+    <afflictiondescription.theshakes_tobacco_given>Already had the shakes this round.</afflictiondescription.theshakes_tobacco_given>
+
+    <talentname.escapestrategy>Escape Strategy</talentname.escapestrategy>
+    <talentdescription.escapestrategy>Choose how you get out of trouble. You may only pick one.</talentdescription.escapestrategy>
+    <talentname.calmingpresence>Calming Presence</talentname.calmingpresence>
+    <talentdescription.calmingpresence>Nearby crewmates slowly lose [affliction], but gain skills [amount]% slower.</talentdescription.calmingpresence>
+    <talentname.neurotic>Neurotic</talentname.neurotic>
+    <talentdescription.neurotic>Nearby crewmates gain skills [amount]% faster and move [amount]% faster, but very slowly gain [affliction].</talentdescription.neurotic>
+    <afflictionname.calmingpresence>Calmed</afflictionname.calmingpresence>
+    <afflictiondescription.calmingpresence>The doctor's calm is rubbing off on you. Your mind settles, but you're a little too relaxed to learn much.</afflictiondescription.calmingpresence>
+    <afflictionname.neurotic>On Edge</afflictionname.neurotic>
+    <afflictiondescription.neurotic>The doctor's nerves are contagious. You're quick and alert, but it's getting to you.</afflictiondescription.neurotic>
+
+    <talentname.grumpy>Grumpy</talentname.grumpy>
+    <talentdescription.grumpy>When within 3 m of an [job1] or [job2], you bicker: you both gain skills [skillamount]% faster, but move [speedamount]% slower, and monsters hear you both from [soundamount]% further away.</talentdescription.grumpy>
+    <talentname.knowsbetter>Knows Better</talentname.knowsbetter>
+    <talentdescription.knowsbetter>When within 3 m of another [job1] or an [job2], you bicker: you both gain skills [skillamount]% faster, but move [speedamount]% slower, and monsters hear you both from [soundamount]% further away.</talentdescription.knowsbetter>
+    <afflictionname.grumpy>Bickering</afflictionname.grumpy>
+    <afflictiondescription.grumpy>A grumpy mechanic is picking apart everything you do. You're learning a lot, and arguing loudly.</afflictiondescription.grumpy>
+    <afflictionname.knowsbetter>Bickering</afflictionname.knowsbetter>
+    <afflictiondescription.knowsbetter>A mechanic who knows better is explaining how it should be done. You're learning a lot, and arguing loudly.</afflictiondescription.knowsbetter>
+    <afflictionname.grumpy_ping>Grumpy (nearby)</afflictionname.grumpy_ping>
+    <afflictiondescription.grumpy_ping>Hidden marker.</afflictiondescription.grumpy_ping>
+    <afflictionname.knowsbetter_ping>Knows Better (nearby)</afflictionname.knowsbetter_ping>
+    <afflictiondescription.knowsbetter_ping>Hidden marker.</afflictiondescription.knowsbetter_ping>
+
+    <talentname.wellactually>Well, Actually</talentname.wellactually>
+    <talentdescription.wellactually>When within 3 m of a [job], you explain how their weapons really work. They gain weapons skill [skillamount]% faster and deal [damageamount]% more damage, but slowly gain [affliction]. Afterwards you gain all skills [selfamount]% faster for [minutes] minutes.</talentdescription.wellactually>
+    <talentname.secondopinion>Second Opinion</talentname.secondopinion>
+    <talentdescription.secondopinion>When within 3 m of a [job], you critique their treatment. They gain medical skill [skillamount]% faster and their treatments are [healamount]% stronger, but they slowly gain [affliction]. Afterwards you gain all skills [selfamount]% faster for [minutes] minutes.</talentdescription.secondopinion>
+    <talentdescription.engineeraudience>Any [assistant] within 3 m listens happily: you both gain skills [amount]% faster.</talentdescription.engineeraudience>
+    <afflictionname.wellactually>Lectured</afflictionname.wellactually>
+    <afflictiondescription.wellactually>An engineer is explaining your own gun to you. Annoyingly, it helps.</afflictiondescription.wellactually>
+    <afflictionname.secondopinion>Second-guessed</afflictionname.secondopinion>
+    <afflictiondescription.secondopinion>An engineer is critiquing your treatment. Annoyingly, they have a point.</afflictiondescription.secondopinion>
+    <afflictionname.wellactually_engineer>Smug</afflictionname.wellactually_engineer>
+    <afflictiondescription.wellactually_engineer>You set security straight. Your mind is buzzing.</afflictiondescription.wellactually_engineer>
+    <afflictionname.secondopinion_engineer>Smug</afflictionname.secondopinion_engineer>
+    <afflictiondescription.secondopinion_engineer>You set the doctor straight. Your mind is buzzing.</afflictiondescription.secondopinion_engineer>
+    <afflictionname.engineeraudience>Rapt Audience</afflictionname.engineeraudience>
+    <afflictiondescription.engineeraudience>An engineer is explaining things, and someone is actually listening.</afflictiondescription.engineeraudience>
+    <afflictionname.wellactually_ping>wellactually_ping</afflictionname.wellactually_ping>
+    <afflictiondescription.wellactually_ping>Hidden marker.</afflictiondescription.wellactually_ping>
+    <afflictionname.wellactually_aping>wellactually_aping</afflictionname.wellactually_aping>
+    <afflictiondescription.wellactually_aping>Hidden marker.</afflictiondescription.wellactually_aping>
+    <afflictionname.secondopinion_ping>secondopinion_ping</afflictionname.secondopinion_ping>
+    <afflictiondescription.secondopinion_ping>Hidden marker.</afflictiondescription.secondopinion_ping>
+    <afflictionname.secondopinion_aping>secondopinion_aping</afflictionname.secondopinion_aping>
+    <afflictiondescription.secondopinion_aping>Hidden marker.</afflictiondescription.secondopinion_aping>
+
+    <talentname.loyalty>Loyalty</talentname.loyalty>
+    <talentdescription.loyalty>Do you stay true to your mentor's trade, or learn from everyone else instead? You may only pick one.</talentdescription.loyalty>
+
+    <!-- renames: vanilla Journeyman is now called Loyal Assistant, vanilla Loyal Assistant is now Useful Hobby -->
+    <talentname.journeyman>Loyal Assistant</talentname.journeyman>
+    <afflictionname.journeyman>Loyal Assistant</afflictionname.journeyman>
+    <talentname.loyalassistant>Useful Hobby</talentname.loyalassistant>
+    <afflictionname.loyalassistant>Useful Hobby</afflictionname.loyalassistant>
 
     <afflictionname.secondhandsmoke>Second-hand Smoke</afflictionname.secondhandsmoke>
     <afflictiondescription.secondhandsmoke>The captain was smoking a cigar nearby and now you feel very calm.</afflictiondescription.secondhandsmoke>

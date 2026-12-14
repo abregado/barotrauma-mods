@@ -25,8 +25,76 @@
         <AddedRecipe itemidentifier="handcannon"/>
         <AddedRecipe itemidentifier="handcannonround"/>
     </Talent>
+
+    <!--
+        Personality picks for Security. "Nearby" distances are in game units (100 = 1 m):
+        2000 is vanilla Lone Wolf's "no crewmembers nearby", 600 is vanilla's usual ally aura.
+    -->
+
+    <!-- Gunnery style: Tandem Fire (vanilla, unchanged) or Gunner's Flow. -->
+    <Talent identifier="gunnerystyle">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="6,3" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.gunnerystyle"/>
+    </Talent>
+
+    <Talent identifier="gunnersflow">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="2,0" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.gunnersflow">
+            <Replace tag="[amount]" value="35" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret"/>
+                <AbilityConditionAllyNearby distance="800" truthywhen="NoCharacterMatches"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.35"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <!-- Outside the sub: Solo Hunter or Shepherd. -->
+    <Talent identifier="huntingstyle">
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="5,5" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.huntingstyle"/>
+    </Talent>
+
+    <Talent identifier="solohunter">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="3,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.solohunter">
+            <Replace tag="[amount]" value="25" color="gui.green"/>
+        </Description>
+        <AbilityGroupEffect abilityeffecttype="OnAttack">
+            <Conditions>
+                <AbilityConditionAttackData weapontype="Turret" invert="true"/>
+                <AbilityConditionInHull invert="true"/>
+                <AbilityConditionAllyNearby distance="2000" truthywhen="NoCharacterMatches"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityModifyAttackData addeddamagemultiplier="0.25"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="shepherd">
+        <Icon texture="Content/UI/TalentsIcons1.png" sheetindex="0,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.shepherd">
+            <Replace tag="[amount]" value="20" color="gui.green"/>
+        </Description>
+        <AbilityGroupInterval interval="0.9">
+            <Conditions>
+                <AbilityConditionInHull invert="true"/>
+                <AbilityConditionAllyNearby distance="600"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffectsToAllies maxdistance="600" allowself="true">
+                    <StatusEffects>
+                        <StatusEffect type="OnAbility" target="Character" disabledeltatime="true">
+                            <Affliction identifier="shepherd" strength="1.0"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffectsToAllies>
+            </Abilities>
+        </AbilityGroupInterval>
+    </Talent>
 </Talents>
-
-
-
-

@@ -2,31 +2,33 @@
 <Override>
     <TalentTree jobidentifier="captain">
         <SubTree identifier="captain_primary" nameidentifier="talenttree.primary" type="primary">
-            <TalentOptions requiredtalents="1" maxchosentalents="8">
-                <TalentOption identifier="travelingtradesman"/>
+            <TalentOptions requiredtalents="1" maxchosentalents="5">
                 <TalentOption identifier="drunkensailor"/>
                 <TalentOption identifier="sailorwithnoname"/>
+                <TalentOption identifier="steadytune"/>
                 <ShowCaseTalent identifier="vocation">
                     <TalentOption identifier="vocation_engineer"/>
                     <TalentOption identifier="vocation_mechanic"/>
                     <TalentOption identifier="vocation_medical"/>
                 </ShowCaseTalent>
-                <TalentOption identifier="camaraderie"/>
-                <TalentOption identifier="downwiththeship"/>
-                <TalentOption identifier="commendations"/>
-                <TalentOption identifier="emergencymaneuvers"/>
+                <ShowCaseTalent identifier="attitude">
+                    <TalentOption identifier="angryleader"/>
+                    <TalentOption identifier="delegator"/>
+                </ShowCaseTalent>
             </TalentOptions>
-            <TalentOptions requiredtalents="0" maxchosentalents="7">
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
+                <TalentOption identifier="travelingtradesman"/>
                 <TalentOption identifier="yourreputation"/>
                 <TalentOption identifier="affiliation"/>
                 <TalentOption identifier="campaigning"/>
-                <ShowCaseTalent identifier="attitude">
-                    <TalentOption identifier="lonewolf"/>
-                    <TalentOption identifier="deputy"/>
-                </ShowCaseTalent>
                 <TalentOption identifier="networking"/>
-                <TalentOption identifier="steadytune"/>
+            </TalentOptions>
+            <TalentOptions requiredtalents="0" maxchosentalents="5">
+                <TalentOption identifier="camaraderie"/>
+                <TalentOption identifier="commendations"/>
                 <TalentOption identifier="veteran"/>
+                <TalentOption identifier="emergencymaneuvers"/>
+                <TalentOption identifier="downwiththeship"/>
             </TalentOptions>
         </SubTree>
         <SubTree identifier="gunslinger" type="specialization" requires="captain_primary" blocks="skipper">

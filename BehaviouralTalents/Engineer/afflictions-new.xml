@@ -38,4 +38,146 @@
         </Effect>
         <Icon texture="Content/UI/TalentsIcons4.png" sheetindex="2,0" sheetelementsize="128,128" origin="0,0"/>
     </Affliction>
+
+    <!-- Engineer attitude: lectured crewmates (1 s auras), the engineer's 3-minute reward, the Assistant audience, and hidden pings -->
+    <Affliction
+            identifier="wellactually"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            hideiconafterdelay="true">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="WeaponsSkillGainSpeed" value="0.15"/>
+            <StatValue stattype="AttackMultiplier" value="0.1"/>
+            <StatusEffect target="Character" interval="1" disabledeltatime="true">
+                <Affliction identifier="psychosis" amount="0.15"/>
+            </StatusEffect>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="secondopinion"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            hideiconafterdelay="true">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="MedicalSkillGainSpeed" value="0.25"/>
+            <StatValue stattype="MedicalItemApplyingMultiplier" value="0.15"/>
+            <StatusEffect target="Character" interval="1" disabledeltatime="true">
+                <Affliction identifier="psychosis" amount="0.15"/>
+            </StatusEffect>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="wellactually_engineer"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="180"
+            treatmentthreshold="1000">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="SkillGainSpeed" value="0.1"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="secondopinion_engineer"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="180"
+            treatmentthreshold="1000">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="SkillGainSpeed" value="0.1"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="engineeraudience"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1"
+            treatmentthreshold="1000"
+            hideiconafterdelay="true">
+        <Effect minstrength="0" maxstrength="1">
+            <StatValue stattype="SkillGainSpeed" value="0.2"/>
+        </Effect>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="wellactually_ping"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1.5"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1"/>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="wellactually_aping"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1.5"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1"/>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="2,5" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="secondopinion_ping"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1.5"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1"/>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
+
+    <Affliction
+            identifier="secondopinion_aping"
+            type="talentbuff"
+            isbuff="true"
+            limbspecific="false"
+            maxstrength="1"
+            duration="1.5"
+            treatmentthreshold="1000"
+            showiconthreshold="1000"
+            showicontoothersthreshold="1000"
+            showinhealthscannerthreshold="1000">
+        <Effect minstrength="0" maxstrength="1"/>
+        <Icon texture="Content/UI/TalentsIcons2.png" sheetindex="3,6" sheetelementsize="128,128" color="10,193,114,255" origin="0,0"/>
+    </Affliction>
 </Afflictions>

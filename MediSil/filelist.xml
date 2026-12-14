@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="MediSil" modversion="1.1.0" corepackage="False" steamworkshopid="2955879358" gameversion="1.15.38.1">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="MediSil" modversion="1.0.1" corepackage="False" steamworkshopid="2955879358" gameversion="1.15.38.1" AccentColor="{R:255 G:255 B:255 A:255}">
   <Item file="%ModDir%/CreatureLoot/creatureloot.xml" />
   <Item file="%ModDir%/Medical/medical.xml" />
   <Item file="%ModDir%/Medical/poisons.xml" />

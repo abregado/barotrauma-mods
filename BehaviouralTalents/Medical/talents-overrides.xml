@@ -1,5 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Override>
+    <!--
+        Personality pick (Blood Work): how the doctor uses alien blood. Both replace the vanilla
+        talents of the same name. Alien blood on its own gives the patient, for 15 s:
+        -4 bloodloss/s, +4 psychosis/s, +0.65 organdamage/s (Content/Items/CreatureLoot/creatureloot.xml).
+    -->
+    <Talent identifier="bloodybusiness">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="1,4" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.bt_bloodybusiness">
+            <Replace tag="[item]" value="entityname.alienblood" color="gui.orange"/>
+            <Replace tag="[amount]" value="75" color="gui.green"/>
+        </Description>
+        <Description tag="talentdescription.bt_bloodybusinesscost">
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.bt_oncepercrewmember"/>
+        <AbilityGroupEffect abilityeffecttype="OnApplyTreatment">
+            <Conditions>
+                <AbilityConditionItem identifiers="alienblood"/>
+                <AbilityConditionCharacter targettype="Ally">
+                    <Conditional bloodybusinessbuff="lt 0.5"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <!-- a second dose of alien blood's psychosis -->
+                        <StatusEffect tags="medical" type="OnAbility" target="UseTarget" duration="15">
+                            <Affliction identifier="psychosis" amount="4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+                <!-- lands on the patient, like vanilla Vitamin Supplements -->
+                <CharacterAbilityGiveAffliction affliction="bloodybusinessbuff" strength="1" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
+    <Talent identifier="blooddonor">
+        <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="5,2" sheetelementsize="128,128"/>
+        <Description tag="talentdescription.bt_blooddonor">
+            <Replace tag="[item]" value="entityname.alienblood" color="gui.orange"/>
+            <Replace tag="[affliction]" value="afflictionname.psychosis" color="gui.orange"/>
+            <Replace tag="[multiplier]" value="5" color="gui.green"/>
+            <Replace tag="[bloodpack]" value="entityname.antibloodloss2" color="gui.orange"/>
+        </Description>
+        <Description tag="talentdescription.bt_blooddonorlimit">
+            <Replace tag="[bloodpack]" value="entityname.antibloodloss2" color="gui.orange"/>
+        </Description>
+        <!-- every injection: alien blood's psychosis runs 75 s instead of 15 s (500%) -->
+        <AbilityGroupEffect abilityeffecttype="OnApplyTreatment">
+            <Conditions>
+                <AbilityConditionItem identifiers="alienblood"/>
+                <AbilityConditionCharacter targettype="Ally"/>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityApplyStatusEffects>
+                    <StatusEffects>
+                        <StatusEffect tags="medical" type="OnAbility" target="UseTarget" delay="15" duration="60">
+                            <Affliction identifier="psychosis" amount="4"/>
+                        </StatusEffect>
+                    </StatusEffects>
+                </CharacterAbilityApplyStatusEffects>
+            </Abilities>
+        </AbilityGroupEffect>
+        <!-- one Blood Pack per patient per round -->
+        <AbilityGroupEffect abilityeffecttype="OnApplyTreatment">
+            <Conditions>
+                <AbilityConditionItem identifiers="alienblood"/>
+                <AbilityConditionCharacter targettype="Ally">
+                    <Conditional blooddonormarker="lt 0.5"/>
+                </AbilityConditionCharacter>
+            </Conditions>
+            <Abilities>
+                <CharacterAbilityPutItem itemidentifier="antibloodloss2" amount="1"/>
+                <CharacterAbilityGiveAffliction affliction="blooddonormarker" strength="1" setvalue="true"/>
+            </Abilities>
+        </AbilityGroupEffect>
+    </Talent>
+
     <Talent identifier="healthinsurance">
         <Icon texture="Content/UI/TalentsIcons3.png" sheetindex="4,2" sheetelementsize="128,128"/>
         <Description tag="talentdescription.additionalstattype">
@@ -140,7 +219,7 @@
         <Description tag="talentdescription.unlockrecipe">
             <Replace tag="[itemname]" value="entityname.endocrinebooster" color="gui.orange"/>
         </Description>
-        <Description tag="talentdescription.entitydescription.endocrinebooster" />
+        <Description tag="entitydescription.endocrinebooster" />
         <AddedRecipe itemidentifier="endocrinebooster"/>
     </Talent>
 
